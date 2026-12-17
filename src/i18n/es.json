@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "title": "Jorge Areiza — Tech Lead / Frontend Lead | React, Next.js, React Native",
+    "description": "Desarrollador senior y Tech Lead / Frontend Lead en Medellín, Colombia. 5+ años con React, Next.js y React Native; plataformas con picos de 10.000 usuarios concurrentes y 100+ coders mentoreados. Disponible para remoto en LatAm y Europa."
+  },
+  "nav": {
+    "about": "Sobre mí",
+    "stack": "Stack",
+    "experience": "Experiencia",
+    "projects": "Proyectos",
+    "leadership": "Liderazgo",
+    "credentials": "Formación",
+    "contact": "Contacto",
+    "menu": "Navegación principal",
+    "skip": "Saltar al contenido"
+  },
+  "hero": {
+    "available": "Disponible para remoto",
+    "greeting": "Hola, soy",
+    "viewProjects": "Ver proyectos",
+    "downloadCv": "Descargar CV",
+    "markets": "LatAm · Europa · Español / English"
+  },
+  "sections": {
+    "about": "Sobre mí",
+    "stack": "Stack",
+    "stackIntro": "Mi fortaleza es el frontend; el resto de mi stack crece con proyectos reales.",
+    "experience": "Experiencia",
+    "projects": "Proyectos destacados",
+    "leadership": "Liderazgo y mentoría",
+    "credentials": "Certificaciones y formación",
+    "languages": "Idiomas",
+    "contact": "Contacto",
+    "contactIntro": "¿Tienes un rol de Tech Lead, Frontend Lead o Senior Frontend / Full-Stack remoto? Escríbeme.",
+    "strengths": "Fortalezas",
+    "projectsIntro": "Trabajo para clientes y productos privados: no tienen enlaces públicos, pero puedo explicarte la arquitectura y mi aporte en una conversación.",
+    "projectsMore": "Más proyectos",
+    "experienceIntro": "Más de 5 años construyendo productos web y móviles, y liderando equipos."
+  },
+  "stack": {
+    "languages": "Lenguajes",
+    "frontend": "Frameworks y librerías",
+    "ui": "UI y estilos",
+    "backend": "Backend",
+    "tooling": "Herramientas y DevOps",
+    "ai": "IA aplicada",
+    "leadership": "Liderazgo y metodologías"
+  },
+  "levels": {
+    "strength": "Fortaleza",
+    "advanced": "Avanzado",
+    "intermediate": "Intermedio",
+    "basic": "Básico",
+    "growing": "En crecimiento",
+    "learning": "En curso"
+  },
+  "experience": {
+    "present": "Presente",
+    "projects": "Proyectos"
+  },
+  "project": {
+    "client": "Cliente",
+    "personal": "Proyecto propio",
+    "role": "Mi rol",
+    "stack": "Stack",
+    "repo": "Código",
+    "demo": "Demo",
+    "highlights": "Aportes"
+  },
+  "credentials": {
+    "inProgress": "En curso",
+    "done": "Completado"
+  },
+  "contact": {
+    "email": "Correo",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "cv": "Descargar CV"
+  },
+  "footer": {
+    "built": "Hecho con Astro y Tailwind CSS.",
+    "rights": "Todos los derechos reservados."
+  },
+  "theme": {
+    "toggle": "Cambiar tema claro/oscuro",
+    "light": "Claro",
+    "dark": "Oscuro"
+  },
+  "lang": {
+    "switch": "Cambiar a inglés",
+    "label": "EN"
+  },
+  "pending": "Pendiente de completar"
+}

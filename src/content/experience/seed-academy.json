@@ -1,0 +1,25 @@
+{
+  "order": 4,
+  "company": "Seed Academy",
+  "role": {
+    "es": "Desarrollador Frontend",
+    "en": "Frontend Developer"
+  },
+  "start": {
+    "es": "Mar 2024",
+    "en": "Mar 2024"
+  },
+  "end": null,
+  "summary": {
+    "es": "CMS para la gestión de contratos en la industria musical.",
+    "en": "CMS for contract management in the music industry."
+  },
+  "bullets": [
+    {
+      "es": "Mejoré y mantuve la aplicación, implementando un CMS para la gestión de contratos en la industria musical.",
+      "en": "Improved and maintained the application, implementing a CMS for contract management in the music industry."
+    }
+  ],
+  "projects": ["Flou"],
+  "stack": ["TypeScript", "React", "Next.js", "Tailwind CSS"]
+}

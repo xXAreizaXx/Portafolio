@@ -1,0 +1,43 @@
+{
+  "order": 4,
+  "featured": true,
+  "icon": "landmark",
+  "name": "Affirmatum",
+  "kind": "client",
+  "company": "Imaginamos",
+  "period": {
+    "es": "Dic 2024 – Ene 2025",
+    "en": "Dec 2024 – Jan 2025"
+  },
+  "description": {
+    "es": "App móvil financiera para negociar deudas con múltiples instituciones y seguir los pagos en tiempo real.",
+    "en": "Fintech mobile app to negotiate debt with multiple institutions and track payments in real time."
+  },
+  "role": {
+    "es": "Líder de desarrollo",
+    "en": "Development lead"
+  },
+  "highlights": [
+    {
+      "es": "Lideré el desarrollo de la app móvil, conectada con más de 15 instituciones.",
+      "en": "Led the mobile app development, connected to 15+ institutions."
+    }
+  ],
+  "metrics": [
+    {
+      "value": "15+",
+      "label": {
+        "es": "instituciones",
+        "en": "institutions"
+      }
+    },
+    {
+      "value": "+30%",
+      "label": {
+        "es": "retención en el piloto",
+        "en": "pilot retention"
+      }
+    }
+  ],
+  "stack": ["TypeScript", "React Native", "Expo", "Next.js"]
+}

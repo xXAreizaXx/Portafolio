@@ -1,0 +1,45 @@
+{
+  "order": 1,
+  "company": "Riwi",
+  "role": {
+    "es": "Líder de Equipo de Ingeniería de Software",
+    "en": "Software Engineering Team Lead"
+  },
+  "start": {
+    "es": "Jul 2026",
+    "en": "Jul 2026"
+  },
+  "end": null,
+  "summary": {
+    "es": "Programa intensivo de formación en software.",
+    "en": "Intensive software training program."
+  },
+  "bullets": [
+    {
+      "es": "Lideré técnicamente equipos de coders, asegurando que cada perfil llegue al mercado listo para aportar desde el primer día en empresas cliente.",
+      "en": "Led technical teams of coders, ensuring each profile reaches the market ready to contribute from day one at client companies."
+    },
+    {
+      "es": "Implementé revisiones de código y estándares (SOLID, arquitectura por capas, testing), reduciendo el retrabajo en un 60%.",
+      "en": "Implemented code reviews and standards (SOLID, layered architecture, testing), reducing rework by 60%."
+    },
+    {
+      "es": "Coordiné más de 10 proyectos integradores de extremo a extremo, desde los requerimientos hasta el despliegue, y redacté recomendaciones profesionales que respaldaron contrataciones en empresas aliadas.",
+      "en": "Coordinated 10+ end-to-end capstone projects, from requirements to deployment, and wrote professional recommendations that supported hires at partner companies."
+    }
+  ],
+  "projects": [],
+  "stack": [
+    "React",
+    "React Native",
+    "Expo",
+    "Next.js",
+    "Node.js",
+    "NestJS",
+    "Python",
+    "SQL",
+    "NoSQL",
+    "AWS",
+    "Azure"
+  ]
+}

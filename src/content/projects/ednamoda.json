@@ -1,0 +1,14 @@
+{
+  "order": 6,
+  "featured": false,
+  "icon": "shirt",
+  "name": "EdnaModa",
+  "kind": "personal",
+  "description": {
+    "es": "Asistente de moda impulsado por IA.",
+    "en": "AI-powered fashion assistant."
+  },
+  "highlights": [],
+  "metrics": [],
+  "stack": []
+}

@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "title": "Jorge Areiza — Tech Lead / Frontend Lead | React, Next.js, React Native",
+    "description": "Senior developer and Tech Lead / Frontend Lead based in Medellín, Colombia. 5+ years with React, Next.js and React Native; platforms handling peaks of 10,000 concurrent users and 100+ coders mentored. Available for remote roles in LatAm and Europe."
+  },
+  "nav": {
+    "about": "About",
+    "stack": "Stack",
+    "experience": "Experience",
+    "projects": "Projects",
+    "leadership": "Leadership",
+    "credentials": "Education",
+    "contact": "Contact",
+    "menu": "Main navigation",
+    "skip": "Skip to content"
+  },
+  "hero": {
+    "available": "Open to remote roles",
+    "greeting": "Hi, I'm",
+    "viewProjects": "View projects",
+    "downloadCv": "Download CV",
+    "markets": "LatAm · Europe · English / Español"
+  },
+  "sections": {
+    "about": "About me",
+    "stack": "Stack",
+    "stackIntro": "Frontend is my core strength; the rest of my stack grows through real projects.",
+    "experience": "Experience",
+    "projects": "Featured projects",
+    "leadership": "Leadership and mentoring",
+    "credentials": "Certifications and education",
+    "languages": "Languages",
+    "contact": "Contact",
+    "contactIntro": "Hiring for a remote Tech Lead, Frontend Lead or Senior Frontend / Full-Stack role? Get in touch.",
+    "strengths": "Strengths",
+    "projectsIntro": "Client work and private products: they have no public links, but I'm happy to walk through the architecture and my contribution in a conversation.",
+    "projectsMore": "More projects",
+    "experienceIntro": "5+ years building web and mobile products and leading teams."
+  },
+  "stack": {
+    "languages": "Languages",
+    "frontend": "Frameworks & libraries",
+    "ui": "UI & styling",
+    "backend": "Backend",
+    "tooling": "Tools & DevOps",
+    "ai": "Applied AI",
+    "leadership": "Leadership & methodologies"
+  },
+  "levels": {
+    "strength": "Strength",
+    "advanced": "Advanced",
+    "intermediate": "Intermediate",
+    "basic": "Basic",
+    "growing": "Growing",
+    "learning": "In progress"
+  },
+  "experience": {
+    "present": "Present",
+    "projects": "Projects"
+  },
+  "project": {
+    "client": "Client",
+    "personal": "Personal project",
+    "role": "My role",
+    "stack": "Stack",
+    "repo": "Code",
+    "demo": "Demo",
+    "highlights": "Contributions"
+  },
+  "credentials": {
+    "inProgress": "In progress",
+    "done": "Completed"
+  },
+  "contact": {
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "cv": "Download CV"
+  },
+  "footer": {
+    "built": "Built with Astro and Tailwind CSS.",
+    "rights": "All rights reserved."
+  },
+  "theme": {
+    "toggle": "Toggle light/dark theme",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "lang": {
+    "switch": "Switch to Spanish",
+    "label": "ES"
+  },
+  "pending": "To be completed"
+}

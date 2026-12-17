@@ -1,0 +1,365 @@
+{
+  "name": "Jorge Areiza",
+  "fullName": "Jorge Esteban Areiza Castrillón",
+  "location": "Medellín, Colombia",
+  "headline": {
+    "es": "Tech Lead · Frontend Lead",
+    "en": "Tech Lead · Frontend Lead"
+  },
+  "valueProp": {
+    "es": "Desarrollador de software senior en el ecosistema React (React, Next.js, React Native). Lidero equipos y construyo plataformas escalables —e-commerce, fintech y low-code— que han soportado picos de 10.000 usuarios concurrentes.",
+    "en": "Senior software developer in the React ecosystem (React, Next.js, React Native). I lead teams and build scalable platforms — e-commerce, fintech and low-code — that have handled peaks of 10,000 concurrent users."
+  },
+  "stats": [
+    {
+      "value": "5+",
+      "label": {
+        "es": "años de experiencia",
+        "en": "years of experience"
+      }
+    },
+    {
+      "value": "10.000",
+      "label": {
+        "es": "usuarios concurrentes soportados",
+        "en": "concurrent users supported"
+      }
+    },
+    {
+      "value": "100+",
+      "label": {
+        "es": "coders mentoreados",
+        "en": "coders mentored"
+      }
+    }
+  ],
+  "strengths": [
+    {
+      "es": "Pensamiento analítico",
+      "en": "Analytical thinking"
+    },
+    {
+      "es": "Creatividad en soluciones",
+      "en": "Creative problem-solving"
+    },
+    {
+      "es": "Integridad y autonomía",
+      "en": "Integrity and autonomy"
+    },
+    {
+      "es": "Liderazgo técnico de equipos",
+      "en": "Technical team leadership"
+    }
+  ],
+  "about": {
+    "es": [
+      "Soy desarrollador de software senior con 5 años de experiencia en el ecosistema React (React, Next.js y React Native). He construido plataformas de e-commerce, aplicaciones financieras y herramientas low-code para startups de alto crecimiento y clientes de gran envergadura.",
+      "Hoy lidero técnicamente equipos de coders en Riwi, en Medellín: mentoría, evaluación, revisiones de código y estándares de arquitectura (SOLID, capas, testing) que redujeron el retrabajo en un 60%.",
+      "Estoy ampliando mi perfil hacia backend (Node.js, NestJS, PostgreSQL, MongoDB), AWS e IA aplicada (RAG, embeddings y agentes), con la meta de crecer como Tech Lead / Frontend Lead y luego como Software Architect, en remoto con equipos de LatAm y Europa."
+    ],
+    "en": [
+      "I'm a senior software developer with 5 years of experience in the React ecosystem (React, Next.js and React Native). I've built e-commerce platforms, fintech applications and low-code tools for high-growth startups and large-scale clients.",
+      "Today I technically lead teams of coders at Riwi, in Medellín: mentoring, evaluation, code reviews and architecture standards (SOLID, layered architecture, testing) that reduced rework by 60%.",
+      "I'm broadening my profile into backend (Node.js, NestJS, PostgreSQL, MongoDB), AWS and applied AI (RAG, embeddings and agents), aiming to grow as a Tech Lead / Frontend Lead and then as a Software Architect, working remotely with teams in LatAm and Europe."
+    ]
+  },
+  "links": {
+    "github": "https://github.com/xXAreizaXx",
+    "linkedin": "https://www.linkedin.com/in/jorge-areiza/",
+    "email": "jorgeareiza2001@gmail.com"
+  },
+  "languages": [
+    {
+      "name": {
+        "es": "Español",
+        "en": "Spanish"
+      },
+      "level": {
+        "es": "Nativo",
+        "en": "Native"
+      }
+    },
+    {
+      "name": {
+        "es": "Inglés",
+        "en": "English"
+      },
+      "level": {
+        "es": "B2 — Intermedio alto",
+        "en": "B2 — Upper intermediate"
+      }
+    }
+  ],
+  "stack": [
+    {
+      "id": "languages",
+      "items": [
+        {
+          "name": "JavaScript"
+        },
+        {
+          "name": "TypeScript",
+          "level": "advanced"
+        },
+        {
+          "name": "Java"
+        },
+        {
+          "name": "Go",
+          "level": "intermediate"
+        },
+        {
+          "name": "Python"
+        },
+        {
+          "name": "C++",
+          "level": "basic"
+        }
+      ]
+    },
+    {
+      "id": "frontend",
+      "items": [
+        {
+          "name": "React.js",
+          "level": "strength"
+        },
+        {
+          "name": "Next.js",
+          "level": "strength"
+        },
+        {
+          "name": "React Native",
+          "level": "strength"
+        },
+        {
+          "name": "Expo",
+          "level": "strength"
+        },
+        {
+          "name": "Clean Architecture",
+          "level": "strength"
+        },
+        {
+          "name": "Redux"
+        },
+        {
+          "name": "Zustand"
+        },
+        {
+          "name": "Redux Saga"
+        }
+      ]
+    },
+    {
+      "id": "ui",
+      "items": [
+        {
+          "name": "Tailwind CSS"
+        },
+        {
+          "name": "MUI"
+        },
+        {
+          "name": "HeroUI"
+        },
+        {
+          "name": "Chakra UI"
+        },
+        {
+          "name": "Styled Components"
+        }
+      ]
+    },
+    {
+      "id": "backend",
+      "items": [
+        {
+          "name": "Node.js",
+          "level": "growing"
+        },
+        {
+          "name": "NestJS",
+          "level": "growing"
+        },
+        {
+          "name": "PostgreSQL",
+          "level": "growing"
+        },
+        {
+          "name": "MongoDB",
+          "level": "growing"
+        }
+      ]
+    },
+    {
+      "id": "tooling",
+      "items": [
+        {
+          "name": "Git · GitHub"
+        },
+        {
+          "name": "Jira"
+        },
+        {
+          "name": "AWS"
+        },
+        {
+          "name": "Azure"
+        },
+        {
+          "name": "CircleCI"
+        },
+        {
+          "name": "Jest"
+        },
+        {
+          "name": "Storybook"
+        },
+        {
+          "name": "GraphQL · Apollo"
+        },
+        {
+          "name": "REST API"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "items": [
+        {
+          "name": "RAG",
+          "level": "growing"
+        },
+        {
+          "name": "Embeddings",
+          "level": "growing"
+        },
+        {
+          "name": {
+            "es": "Agentes",
+            "en": "Agents"
+          },
+          "level": "growing"
+        }
+      ]
+    },
+    {
+      "id": "leadership",
+      "items": [
+        {
+          "name": {
+            "es": "Liderazgo técnico de equipos",
+            "en": "Technical team leadership"
+          },
+          "level": "strength"
+        },
+        {
+          "name": {
+            "es": "Mentoría",
+            "en": "Mentoring"
+          },
+          "level": "strength"
+        },
+        {
+          "name": {
+            "es": "Evaluación técnica",
+            "en": "Technical evaluation"
+          },
+          "level": "strength"
+        },
+        {
+          "name": "Scrum"
+        },
+        {
+          "name": {
+            "es": "Metodologías ágiles",
+            "en": "Agile"
+          }
+        },
+        {
+          "name": "i18n"
+        }
+      ]
+    }
+  ],
+  "leadership": [
+    {
+      "metric": "100+",
+      "title": {
+        "es": "Mentoría de coders",
+        "en": "Coder mentoring"
+      },
+      "description": {
+        "es": "Mentoricé a más de 100 coders en 2 cohortes en fundamentos, frameworks modernos y buenas prácticas de ingeniería.",
+        "en": "Mentored 100+ coders across 2 cohorts in fundamentals, modern frameworks and engineering best practices."
+      }
+    },
+    {
+      "metric": "30%",
+      "title": {
+        "es": "Evaluación y colocación",
+        "en": "Evaluation and placement"
+      },
+      "description": {
+        "es": "Evalué a más de 100 coders en tres dimensiones (técnica, socioemocional e inglés) y emití recomendaciones de vinculación para Delivery, contribuyendo a una tasa de colocación del 30% en mi equipo.",
+        "en": "Evaluated 100+ coders across technical, socio-emotional and English dimensions, issuing placement recommendations for Delivery and contributing to a 30% placement rate on my team."
+      }
+    },
+    {
+      "metric": "50+",
+      "title": {
+        "es": "Sesiones técnicas",
+        "en": "Technical sessions"
+      },
+      "description": {
+        "es": "Diseñé y facilité más de 50 sesiones sobre React, Next.js (App Router, Server Components, rutas avanzadas), React Native / Expo y Clean Architecture.",
+        "en": "Designed and delivered 50+ sessions on React, Next.js (App Router, Server Components, advanced routing), React Native / Expo and Clean Architecture."
+      }
+    },
+    {
+      "metric": "−60%",
+      "title": {
+        "es": "Estándares y revisión de código",
+        "en": "Standards and code review"
+      },
+      "description": {
+        "es": "Implementé revisiones de código y estándares (SOLID, arquitectura por capas, testing), reduciendo el retrabajo en un 60%.",
+        "en": "Implemented code reviews and standards (SOLID, layered architecture, testing), reducing rework by 60%."
+      }
+    },
+    {
+      "metric": "10+",
+      "title": {
+        "es": "Proyectos integradores",
+        "en": "Capstone projects"
+      },
+      "description": {
+        "es": "Coordiné más de 10 proyectos de extremo a extremo, desde la definición de requerimientos hasta el despliegue, y redacté recomendaciones profesionales que respaldaron contrataciones en empresas aliadas.",
+        "en": "Coordinated 10+ end-to-end projects, from requirements definition to deployment, and wrote professional recommendations that supported hires at partner companies."
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "title": {
+        "es": "Ingeniería Informática",
+        "en": "B.Sc. in Computer Engineering"
+      },
+      "issuer": "Politécnico Colombiano Jaime Isaza Cadavid",
+      "status": "done",
+      "detail": {
+        "es": "Medellín, Colombia · 2019 – 2024",
+        "en": "Medellín, Colombia · 2019 – 2024"
+      }
+    },
+    {
+      "title": {
+        "es": "AWS Certified Cloud Practitioner",
+        "en": "AWS Certified Cloud Practitioner"
+      },
+      "issuer": "Amazon Web Services",
+      "status": "in-progress"
+    }
+  ]
+}

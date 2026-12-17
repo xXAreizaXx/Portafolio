@@ -1,0 +1,19 @@
+{
+  "order": 19,
+  "featured": false,
+  "icon": "smartphone",
+  "name": "ETB · Yustii",
+  "kind": "client",
+  "company": "Imaginamos SAS",
+  "period": {
+    "es": "Ago 2021 – Feb 2022",
+    "en": "Aug 2021 – Feb 2022"
+  },
+  "description": {
+    "es": "Apps móviles y web construidas desde cero que redujeron hasta un 70% el tiempo de gestión de procesos de los usuarios.",
+    "en": "Mobile and web apps built from scratch that cut user process-management time by up to 70%."
+  },
+  "highlights": [],
+  "metrics": [],
+  "stack": ["React", "Next.js", "React Native", "Redux Saga", "Jest", "Storybook"]
+}

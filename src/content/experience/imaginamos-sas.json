@@ -1,0 +1,41 @@
+{
+  "order": 7,
+  "company": "Imaginamos SAS",
+  "role": {
+    "es": "Desarrollador Frontend",
+    "en": "Frontend Developer"
+  },
+  "start": {
+    "es": "Ago 2021",
+    "en": "Aug 2021"
+  },
+  "end": {
+    "es": "Feb 2022",
+    "en": "Feb 2022"
+  },
+  "summary": {
+    "es": "Soluciones para grandes marcas en web y móvil.",
+    "en": "Web and mobile solutions for large brands."
+  },
+  "bullets": [
+    {
+      "es": "Desarrollé soluciones para Univisión, ETB, Yustii, Colombina y Rappi, entregando módulos con React, Redux y Jest y optimizando flujos de trabajo y rendimiento.",
+      "en": "Built solutions for Univision, ETB, Yustii, Colombina and Rappi, delivering modules with React, Redux and Jest while optimizing workflows and performance."
+    },
+    {
+      "es": "Construí aplicaciones móviles y web desde cero (ETB, Yustii), reduciendo hasta un 70% el tiempo de gestión de procesos de los usuarios.",
+      "en": "Developed mobile and web applications from scratch (ETB, Yustii), cutting user process-management time by up to 70%."
+    }
+  ],
+  "projects": ["ETB · Yustii"],
+  "stack": [
+    "React",
+    "Next.js",
+    "React Native",
+    "Redux Saga",
+    "Jest",
+    "Storybook",
+    "Styled Components",
+    "Tailwind CSS"
+  ]
+}

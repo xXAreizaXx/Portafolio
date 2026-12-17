@@ -1,0 +1,32 @@
+{
+  "order": 3,
+  "company": "Attendo",
+  "role": {
+    "es": "Desarrollador Senior Frontend",
+    "en": "Senior Frontend Developer"
+  },
+  "start": {
+    "es": "Mar 2025",
+    "en": "Mar 2025"
+  },
+  "end": {
+    "es": "Dic 2025",
+    "en": "Dec 2025"
+  },
+  "summary": {
+    "es": "Plataforma low-code empresarial.",
+    "en": "Enterprise low-code platform."
+  },
+  "bullets": [
+    {
+      "es": "Desarrollé una plataforma low-code con 8 tipos de datos SQL, 12 operadores de filtro y un sistema de permisos CRUD+IA por grupos sobre más de 5 entidades de negocio.",
+      "en": "Built a low-code platform with 8 SQL data types, 12 filter operators and a group-based CRUD+AI permission system across 5+ business entities."
+    },
+    {
+      "es": "Implementé un constructor visual de queries con 4 tipos de JOIN, filtros anidados (AND/OR) y pantallas dinámicas configurables.",
+      "en": "Implemented a visual query builder with 4 JOIN types, nested AND/OR filters and configurable dynamic screens."
+    }
+  ],
+  "projects": ["Polar"],
+  "stack": ["TypeScript", "React", "Next.js 14", "Tailwind CSS", "HeroUI", "Zustand", "i18n"]
+}

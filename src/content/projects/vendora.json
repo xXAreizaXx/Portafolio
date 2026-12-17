@@ -1,0 +1,14 @@
+{
+  "order": 9,
+  "featured": false,
+  "icon": "shopping-bag",
+  "name": "Vendora",
+  "kind": "client",
+  "description": {
+    "es": "E-commerce con CMS, pagos, inventario y gestión de pedidos para clientes medianos y grandes.",
+    "en": "E-commerce with CMS, payments, inventory and order management for mid-size and large clients."
+  },
+  "highlights": [],
+  "metrics": [],
+  "stack": []
+}

@@ -1,0 +1,15 @@
+{
+  "order": 12,
+  "featured": false,
+  "icon": "file-pen",
+  "name": "Legalize",
+  "kind": "client",
+  "company": "Smart Digital",
+  "description": {
+    "es": "App web para crear, comprar y firmar digitalmente contratos legales.",
+    "en": "Web app for creating, purchasing and digitally signing legal contracts."
+  },
+  "highlights": [],
+  "metrics": [],
+  "stack": []
+}

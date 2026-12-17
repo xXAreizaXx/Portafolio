@@ -1,0 +1,32 @@
+{
+  "order": 6,
+  "company": "Get 10X Co",
+  "role": {
+    "es": "Desarrollador Frontend",
+    "en": "Frontend Developer"
+  },
+  "start": {
+    "es": "Mar 2022",
+    "en": "Mar 2022"
+  },
+  "end": {
+    "es": "Dic 2022",
+    "en": "Dec 2022"
+  },
+  "summary": {
+    "es": "Software de una startup: CMS y app móvil.",
+    "en": "Startup software: CMS and mobile app."
+  },
+  "bullets": [
+    {
+      "es": "Mejoré el software de la startup en un 100%, refactorizando tecnologías y añadiendo nuevos módulos.",
+      "en": "Improved the startup's software by 100%, refactoring technologies and adding new modules."
+    },
+    {
+      "es": "Construí una nueva interfaz con Next.js para una experiencia más rápida y optimizada, además de una app móvil con React Native que amplió el alcance del producto.",
+      "en": "Built a new Next.js interface for a faster, more optimized experience, plus a React Native mobile app that expanded the product's reach."
+    }
+  ],
+  "projects": ["WA10X"],
+  "stack": ["React", "Next.js", "JavaScript", "Express", "MUI", "React Native"]
+}

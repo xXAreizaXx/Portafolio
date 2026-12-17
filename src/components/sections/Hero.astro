@@ -1,0 +1,70 @@
+---
+import { getDictionary, type Locale } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+  name: string;
+  headline: string;
+  valueProp: string;
+  location: string;
+  stats: { value: string; label: string }[];
+  showCv: boolean;
+  cvHref: string;
+}
+const { locale, name, headline, valueProp, location, stats, showCv, cvHref } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<section aria-labelledby="hero-title" class="pt-20 pb-4 sm:pt-28">
+  <p class="reveal border-line text-muted inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs">
+    <span class="relative flex h-2 w-2" aria-hidden="true">
+      <span class="bg-accent absolute inline-flex h-full w-full rounded-full opacity-60 motion-safe:animate-ping"></span>
+      <span class="bg-accent relative inline-flex h-2 w-2 rounded-full"></span>
+    </span>
+    {t.hero.available} · {location}
+  </p>
+  <p class="reveal text-muted mt-8 text-lg" style="--reveal-delay:60ms">
+    {t.hero.greeting}
+  </p>
+  <h1
+    id="hero-title"
+    class="reveal mt-1 text-5xl tracking-tight sm:text-7xl"
+    style="--reveal-delay:100ms"
+  >
+    {name}
+  </h1>
+  <p class="reveal text-accent mt-4 text-xl sm:text-2xl" style="--reveal-delay:140ms">
+    {headline}
+  </p>
+  <p class="reveal text-muted mt-6 max-w-2xl text-lg" style="--reveal-delay:180ms">
+    {valueProp}
+  </p>
+  <div class="reveal mt-10 flex flex-wrap items-center gap-3" style="--reveal-delay:220ms">
+    <a
+      href="#projects"
+      class="bg-accent text-accent-contrast rounded-full px-6 py-3 text-sm font-semibold no-underline transition hover:opacity-90"
+    >
+      {t.hero.viewProjects}
+    </a>
+    {showCv && (
+      <a
+        href={cvHref}
+        download={`CV-Jorge-Areiza-${locale.toUpperCase()}.pdf`}
+        class="border-line hover:border-accent rounded-full border px-6 py-3 text-sm font-semibold no-underline transition-colors"
+      >
+        {t.hero.downloadCv}
+      </a>
+    )}
+  </div>
+  <dl class="reveal mt-12 grid max-w-2xl grid-cols-3 gap-6" style="--reveal-delay:260ms">
+    {stats.map((stat) => (
+      <div class="border-line flex flex-col-reverse border-l pl-4">
+        <dt class="text-muted text-xs sm:text-sm">{stat.label}</dt>
+        <dd class="text-2xl tracking-tight sm:text-3xl">{stat.value}</dd>
+      </div>
+    ))}
+  </dl>
+  <p class="reveal text-muted mt-8 text-sm" style="--reveal-delay:300ms">
+    {t.hero.markets}
+  </p>
+</section>

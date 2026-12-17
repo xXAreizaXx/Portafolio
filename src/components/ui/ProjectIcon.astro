@@ -1,0 +1,20 @@
+---
+import { projectIcons, type ProjectIconName } from '../../lib/icons';
+
+interface Props {
+  name: ProjectIconName;
+  size?: 'md' | 'lg';
+}
+const { name, size = 'md' } = Astro.props;
+const Icon = projectIcons[name];
+---
+
+<span
+  class:list={[
+    'bg-accent-soft text-accent inline-flex shrink-0 items-center justify-center rounded-xl',
+    size === 'lg' ? 'h-12 w-12' : 'h-10 w-10',
+  ]}
+  aria-hidden="true"
+>
+  <Icon size={size === 'lg' ? 24 : 20} stroke-width={1.75} />
+</span>

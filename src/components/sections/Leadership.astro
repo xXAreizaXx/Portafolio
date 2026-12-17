@@ -1,0 +1,30 @@
+---
+import Section from '../ui/Section.astro';
+import PendingText from '../ui/PendingText.astro';
+import { getDictionary, pick, type Locale } from '../../i18n/utils';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  locale: Locale;
+  items: CollectionEntry<'profile'>['data']['leadership'];
+}
+const { locale, items } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<Section id="leadership" title={t.sections.leadership}>
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {items.map((item, i) => (
+      <div
+        class="reveal border-line bg-surface rounded-2xl border p-6"
+        style={`--reveal-delay:${(i % 3) * 80}ms`}
+      >
+        {item.metric && <p class="text-accent text-3xl tracking-tight">{item.metric}</p>}
+        <h3 class="mt-1 text-lg tracking-tight">{String(pick(item.title, locale))}</h3>
+        <p class="text-muted mt-2 text-sm">
+          <PendingText text={String(pick(item.description, locale))} locale={locale} />
+        </p>
+      </div>
+    ))}
+  </div>
+</Section>

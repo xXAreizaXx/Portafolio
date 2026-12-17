@@ -1,0 +1,19 @@
+{
+  "order": 7,
+  "featured": false,
+  "icon": "store",
+  "name": "Daka",
+  "kind": "client",
+  "company": "Imaginamos",
+  "period": {
+    "es": "Abr 2024 – Jul 2025",
+    "en": "Apr 2024 – Jul 2025"
+  },
+  "description": {
+    "es": "E-commerce de una de las mayores cadenas de electrónica de Venezuela, con pagos integrados y seguimiento de pedidos en tiempo real.",
+    "en": "E-commerce for one of Venezuela's largest electronics retailers, with integrated payments and real-time order tracking."
+  },
+  "highlights": [],
+  "metrics": [],
+  "stack": ["TypeScript", "React", "Next.js", "HeroUI", "Tailwind CSS"]
+}

@@ -1,0 +1,22 @@
+---
+import { splitPending } from '../../lib/pending';
+import { getDictionary, type Locale } from '../../i18n/utils';
+
+interface Props {
+  text: string;
+  locale: Locale;
+}
+const { text, locale } = Astro.props;
+const label = getDictionary(locale).pending;
+const parts = splitPending(text);
+---
+
+{parts.map((part) =>
+  part.pending ? (
+    <span class="pending" title={label}>
+      {part.text}
+    </span>
+  ) : (
+    part.text
+  ),
+)}

@@ -1,0 +1,125 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter/wght.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Paleta: neutros + un solo color de acento. */
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --fg: #18181b;
+  --muted: #52525b;
+  --line: #e4e4e7;
+  --accent: #4338ca;
+  --accent-soft: #eef2ff;
+  --accent-contrast: #ffffff;
+  color-scheme: light;
+}
+
+:root.dark {
+  --bg: #0b0c10;
+  --surface: #12141a;
+  --fg: #f4f4f5;
+  --muted: #a1a1aa;
+  --line: #26272e;
+  --accent: #a5b4fc;
+  --accent-soft: #1b1d3a;
+  --accent-contrast: #0b0c10;
+  color-scheme: dark;
+}
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-contrast: var(--accent-contrast);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+  /* Máximo dos pesos tipográficos: 400 (texto) y 600 (títulos y énfasis). */
+  h1,
+  h2,
+  h3,
+  strong {
+    font-weight: 600;
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Texto que aún debe completarse ({{...}}): visible para el autor, sutil para el lector. */
+.pending {
+  border-bottom: 1px dashed var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 3px;
+  padding-inline: 0.2em;
+}
+
+/* Aparición al hacer scroll: solo si hay JS y el usuario no pidió menos movimiento. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Transición suave entre idiomas (navegación entre documentos). */
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.28s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+}

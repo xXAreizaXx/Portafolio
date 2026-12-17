@@ -1,0 +1,178 @@
+---
+import '../styles/global.css';
+import { getDictionary, localePath, otherLocale, withBase, type Locale } from '../i18n/utils';
+import ThemeToggle from '../components/ui/ThemeToggle.astro';
+import LangSwitch from '../components/ui/LangSwitch.astro';
+
+interface Props {
+  locale: Locale;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { locale, jsonLd } = Astro.props;
+const t = getDictionary(locale);
+const site = Astro.site ?? new URL('http://localhost:4321');
+const canonical = new URL(localePath(locale), site).href;
+const alternates = (['es', 'en'] as const).map((l) => ({
+  lang: l,
+  href: new URL(localePath(l), site).href,
+}));
+const ogImage = new URL(withBase('og-image.png'), site).href;
+const sections = [
+  'about',
+  'stack',
+  'experience',
+  'projects',
+  'leadership',
+  'credentials',
+  'contact',
+] as const;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((a) => (
+      <link rel="alternate" hreflang={a.lang} href={a.href} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={alternates[0]?.href} />
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Jorge Areiza" />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={locale === 'es' ? 'es_CO' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={t.meta.title} />
+    <meta name="twitter:description" content={t.meta.description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
+    <!-- Aplica el tema antes de pintar (evita parpadeo) y marca que hay JS disponible. -->
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        let stored = null;
+        try {
+          stored = localStorage.getItem('theme');
+        } catch {
+          /* almacenamiento no disponible */
+        }
+        const dark = stored
+          ? stored === 'dark'
+          : matchMedia('(prefers-color-scheme: dark)').matches;
+        root.classList.toggle('dark', dark);
+      })();
+    </script>
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="focus:bg-accent focus:text-accent-contrast sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:px-4 focus:py-2"
+    >
+      {t.nav.skip}
+    </a>
+    <header class="border-line bg-bg/85 sticky top-0 z-40 border-b backdrop-blur">
+      <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-3">
+        <a href={localePath(locale)} class="font-semibold tracking-tight no-underline">
+          JA
+        </a>
+        <nav aria-label={t.nav.menu} class="hidden md:block">
+          <ul class="text-muted flex gap-6 text-sm">
+            {sections.map((id) => (
+              <li>
+                <a href={`#${id}`} class="hover:text-fg no-underline transition-colors">
+                  {t.nav[id]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <LangSwitch locale={locale} target={otherLocale(locale)} />
+          <ThemeToggle label={t.theme.toggle} />
+        </div>
+      </div>
+      <nav aria-label={t.nav.menu} class="border-line overflow-x-auto border-t md:hidden">
+        <ul class="text-muted flex gap-5 px-6 py-2 text-sm whitespace-nowrap">
+          {sections.map((id) => (
+            <li>
+              <a href={`#${id}`} class="no-underline">
+                {t.nav[id]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+    <main id="main" class="mx-auto max-w-5xl px-6">
+      <slot />
+    </main>
+    <footer class="border-line text-muted mt-24 border-t py-8 text-sm">
+      <div class="mx-auto max-w-5xl px-6">
+        <p>
+          © {new Date().getFullYear()} Jorge Areiza. {t.footer.rights} {t.footer.built}
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Aparición al hacer scroll.
+      const items = document.querySelectorAll<HTMLElement>('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -5% 0px' },
+        );
+        items.forEach((el) => io.observe(el));
+      } else {
+        items.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // Toggle de tema.
+      document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const dark = document.documentElement.classList.toggle('dark');
+          btn.setAttribute('aria-pressed', String(dark));
+          try {
+            localStorage.setItem('theme', dark ? 'dark' : 'light');
+          } catch {
+            /* almacenamiento no disponible */
+          }
+        });
+        btn.setAttribute(
+          'aria-pressed',
+          String(document.documentElement.classList.contains('dark')),
+        );
+      });
+
+      // Al cambiar de idioma, conserva la sección actual.
+      document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]').forEach((link) => {
+        link.addEventListener('click', () => {
+          link.hash = location.hash;
+        });
+      });
+    </script>
+  </body>
+</html>

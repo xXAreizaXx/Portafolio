@@ -1,0 +1,58 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Section from '../ui/Section.astro';
+import Tag from '../ui/Tag.astro';
+import { getDictionary, pick, type Locale } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+  entries: CollectionEntry<'experience'>[];
+}
+const { locale, entries } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<Section id="experience" title={t.sections.experience} intro={t.sections.experienceIntro}>
+  <ol class="border-line relative ml-2 space-y-12 border-l">
+    {entries.map(({ data }) => (
+      <li class="reveal relative pl-8">
+        <span
+          class="bg-accent ring-bg absolute top-2 -left-[5px] h-2.5 w-2.5 rounded-full ring-4"
+          aria-hidden="true"
+        />
+        <p class="text-muted text-sm">
+          {String(pick(data.start, locale))} —{' '}
+          {data.end ? String(pick(data.end, locale)) : t.experience.present}
+        </p>
+        <h3 class="mt-1 text-xl tracking-tight">
+          {String(pick(data.role, locale))} · <span class="text-accent">{data.company}</span>
+        </h3>
+        <p class="text-muted mt-2">{String(pick(data.summary, locale))}</p>
+        <ul class="mt-4 list-disc space-y-2 pl-5 marker:text-[var(--accent)]">
+          {data.bullets.map((b) => (
+            <li>{String(pick(b, locale))}</li>
+          ))}
+        </ul>
+        {data.projects.length > 0 && (
+          <div class="mt-4">
+            <p class="text-muted text-xs tracking-wide uppercase">{t.experience.projects}</p>
+            <ul class="mt-2 flex flex-wrap gap-2">
+              {data.projects.map((p) => (
+                <li>
+                  <Tag label={p} locale={locale} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {data.stack.length > 0 && (
+          <ul class="mt-4 flex flex-wrap gap-x-3 gap-y-1">
+            {data.stack.map((s) => (
+              <li class="text-muted text-xs">{s}</li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))}
+  </ol>
+</Section>

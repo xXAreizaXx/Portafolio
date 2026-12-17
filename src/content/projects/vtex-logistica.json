@@ -1,0 +1,19 @@
+{
+  "order": 17,
+  "featured": false,
+  "icon": "package",
+  "name": "VTEX · Logística interna",
+  "kind": "client",
+  "company": "Softgic",
+  "period": {
+    "es": "2023",
+    "en": "2023"
+  },
+  "description": {
+    "es": "Módulo de categorías para la aplicación web de logística interna.",
+    "en": "Category module for the internal logistics web application."
+  },
+  "highlights": [],
+  "metrics": [],
+  "stack": ["React", "Next.js", "TypeScript", "GraphQL", "Apollo", "AWS Amplify", "VTEX"]
+}

@@ -1,0 +1,19 @@
+{
+  "order": 15,
+  "featured": false,
+  "icon": "newspaper",
+  "name": "LoyaltyWall",
+  "kind": "client",
+  "company": "Softgic",
+  "period": {
+    "es": "Ago 2023 – Feb 2024",
+    "en": "Aug 2023 – Feb 2024"
+  },
+  "description": {
+    "es": "CMS editorial para gestionar sedes, planes y secciones de un medio de prensa, desarrollado desde cero.",
+    "en": "Editorial CMS to manage locations, plans and sections for a news outlet, built from scratch."
+  },
+  "highlights": [],
+  "metrics": [],
+  "stack": ["TypeScript", "React", "Node.js", "MUI"]
+}

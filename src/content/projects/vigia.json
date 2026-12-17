@@ -1,0 +1,14 @@
+{
+  "order": 5,
+  "featured": false,
+  "icon": "heart-pulse",
+  "name": "Vigía",
+  "kind": "personal",
+  "description": {
+    "es": "SaaS de sistema de información hospitalario (HIS) con IA para gestionar los turnos del personal de enfermería.",
+    "en": "Hospital information system (HIS) SaaS that uses AI to manage nursing staff shifts."
+  },
+  "highlights": [],
+  "metrics": [],
+  "stack": []
+}

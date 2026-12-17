@@ -1,0 +1,19 @@
+{
+  "order": 16,
+  "featured": false,
+  "icon": "credit-card",
+  "name": "Claro Pay",
+  "kind": "client",
+  "company": "Softgic",
+  "period": {
+    "es": "2023",
+    "en": "2023"
+  },
+  "description": {
+    "es": "App móvil de telecomunicaciones: construí el módulo de tarjetas rascables al 100% y refactoricé el sistema heredado.",
+    "en": "Telecom mobile app: built the scratch-card module to 100% and refactored the legacy system."
+  },
+  "highlights": [],
+  "metrics": [],
+  "stack": ["TypeScript", "React Native", "Expo"]
+}

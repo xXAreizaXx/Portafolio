@@ -1,0 +1,19 @@
+{
+  "order": 8,
+  "featured": false,
+  "icon": "boxes",
+  "name": "Wis3",
+  "kind": "client",
+  "company": "Imaginamos",
+  "period": {
+    "es": "Ene 2025 – Feb 2025",
+    "en": "Jan 2025 – Feb 2025"
+  },
+  "description": {
+    "es": "Marketplace B2B mayorista usado por más de 100 proveedores para catálogos, pedidos y pagos; mejoré el rendimiento de carga un 45%.",
+    "en": "Wholesale B2B marketplace used by 100+ suppliers for catalogs, orders and payments; I improved load performance by 45%."
+  },
+  "highlights": [],
+  "metrics": [],
+  "stack": ["TypeScript", "React", "Next.js", "Tailwind CSS"]
+}
