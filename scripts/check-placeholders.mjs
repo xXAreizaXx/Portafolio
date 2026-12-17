@@ -23,8 +23,11 @@ function walk(dir) {
 }
 
 roots.filter(existsSync).forEach(walk);
-const cv = existsSync('public/cv.pdf');
-if (!cv) found.push('public/cv.pdf  (falta el CV: el botón "Descargar CV" está oculto)');
+for (const lang of ['es', 'en']) {
+  if (!existsSync(`public/cv-${lang}.pdf`)) {
+    found.push(`public/cv-${lang}.pdf  (falta el CV: el botón "Descargar CV" está oculto)`);
+  }
+}
 
 if (found.length === 0) {
   console.log('✔ Sin marcadores pendientes.');
