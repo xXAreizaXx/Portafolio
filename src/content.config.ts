@@ -15,6 +15,13 @@ export const levelSchema = z.enum([
   'learning',
 ]);
 
+/** Métrica numérica: se formatea por idioma y se anima con un contador. */
+const metricValue = {
+  value: z.number(),
+  prefix: z.string().optional(),
+  suffix: z.string().optional(),
+};
+
 const experience = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/experience' }),
   schema: z.object({
@@ -23,6 +30,11 @@ const experience = defineCollection({
     role: bilingual,
     start: bilingual,
     end: bilingual.nullable(),
+    startDate: z.string().regex(/^\d{4}-\d{2}$/),
+    endDate: z
+      .string()
+      .regex(/^\d{4}-\d{2}$/)
+      .nullable(),
     summary: bilingual,
     bullets: z.array(bilingual).default([]),
     projects: z.array(z.string()).default([]),
@@ -44,7 +56,7 @@ const projects = defineCollection({
     description: bilingual,
     role: bilingual.optional(),
     highlights: z.array(bilingual).default([]),
-    metrics: z.array(z.object({ value: z.string(), label: bilingual })).default([]),
+    metrics: z.array(z.object({ ...metricValue, label: bilingual })).default([]),
     stack: z.array(z.string()).default([]),
     repo: z.url().optional(),
     demo: z.url().optional(),
@@ -59,7 +71,7 @@ const profile = defineCollection({
     location: z.string(),
     headline: bilingual,
     valueProp: bilingual,
-    stats: z.array(z.object({ value: z.string(), label: bilingual })),
+    stats: z.array(z.object({ ...metricValue, label: bilingual })),
     strengths: z.array(bilingual),
     about: z.object({ es: z.array(z.string()).min(1), en: z.array(z.string()).min(1) }),
     links: z.object({
@@ -67,7 +79,7 @@ const profile = defineCollection({
       linkedin: z.string(),
       email: z.string(),
     }),
-    languages: z.array(z.object({ name: bilingual, level: bilingual })),
+    languages: z.array(z.object({ code: z.string(), name: bilingual, level: bilingual })),
     stack: z.array(
       z.object({
         id: z.enum(['languages', 'frontend', 'ui', 'backend', 'tooling', 'ai', 'leadership']),
@@ -79,7 +91,11 @@ const profile = defineCollection({
       }),
     ),
     leadership: z.array(
-      z.object({ metric: z.string().optional(), title: bilingual, description: bilingual }),
+      z.object({
+        metric: z.object(metricValue).optional(),
+        title: bilingual,
+        description: bilingual,
+      }),
     ),
     credentials: z.array(
       z.object({

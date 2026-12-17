@@ -12,14 +12,37 @@
     "credentials": "Formación",
     "contact": "Contacto",
     "menu": "Navegación principal",
-    "skip": "Saltar al contenido"
+    "skip": "Saltar al contenido",
+    "open": "Abrir menú",
+    "close": "Cerrar menú",
+    "top": "Volver arriba"
   },
   "hero": {
     "available": "Disponible para remoto",
     "greeting": "Hola, soy",
     "viewProjects": "Ver proyectos",
     "downloadCv": "Descargar CV",
-    "markets": "LatAm · Europa · Español / English"
+    "markets": "LatAm · Europa · Español / English",
+    "terminalTitle": "jorge@medellin: ~",
+    "terminal": [
+      {
+        "cmd": "whoami",
+        "out": "jorge-areiza"
+      },
+      {
+        "cmd": "cat role.txt",
+        "out": "Tech Lead · Frontend Lead"
+      },
+      {
+        "cmd": "ls stack/",
+        "out": "react next.js typescript expo"
+      },
+      {
+        "cmd": "cat status.txt",
+        "out": "abierto a roles remotos ✓"
+      }
+    ],
+    "scroll": "Desplázate"
   },
   "sections": {
     "about": "Sobre mí",
@@ -75,7 +98,9 @@
     "email": "Correo",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "cv": "Descargar CV"
+    "cv": "Descargar CV",
+    "copy": "Copiar",
+    "copied": "Copiado"
   },
   "footer": {
     "built": "Hecho con Astro y Tailwind CSS.",
@@ -90,5 +115,32 @@
     "switch": "Cambiar a inglés",
     "label": "EN"
   },
-  "pending": "Pendiente de completar"
+  "pending": "Pendiente de completar",
+  "marquee": "Tecnologías con las que trabajo",
+  "palette": {
+    "open": "Abrir paleta de comandos",
+    "placeholder": "Escribe un comando o sección…",
+    "empty": "Sin resultados",
+    "hint": "↑↓ navegar · ↵ ejecutar · esc cerrar",
+    "title": "Paleta de comandos",
+    "groups": {
+      "go": "Ir a",
+      "actions": "Acciones",
+      "links": "Enlaces"
+    },
+    "actions": {
+      "theme": "Cambiar tema claro/oscuro",
+      "lang": "Cambiar idioma a English",
+      "hacker": "Modo hacker",
+      "copyEmail": "Copiar correo",
+      "cv": "Descargar CV",
+      "github": "Abrir GitHub",
+      "linkedin": "Abrir LinkedIn"
+    }
+  },
+  "toast": {
+    "copied": "Correo copiado",
+    "hacker": "Modo hacker activado",
+    "hackerOff": "Modo hacker desactivado"
+  }
 }

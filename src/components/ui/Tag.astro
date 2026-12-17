@@ -9,6 +9,6 @@ interface Props {
 const { label, locale } = Astro.props;
 ---
 
-<span class="border-line text-muted inline-block rounded-full border px-3 py-0.5 text-xs">
+<span class="chip inline-block">
   <PendingText text={label} locale={locale} />
 </span>

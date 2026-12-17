@@ -29,14 +29,14 @@
   ],
   "metrics": [
     {
-      "value": "8",
+      "value": 8,
       "label": {
         "es": "tipos de datos SQL",
         "en": "SQL data types"
       }
     },
     {
-      "value": "12",
+      "value": 12,
       "label": {
         "es": "operadores de filtro",
         "en": "filter operators"

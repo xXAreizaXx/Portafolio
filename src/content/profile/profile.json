@@ -12,21 +12,23 @@
   },
   "stats": [
     {
-      "value": "5+",
+      "value": 5,
+      "suffix": "+",
       "label": {
         "es": "años de experiencia",
         "en": "years of experience"
       }
     },
     {
-      "value": "10.000",
+      "value": 10000,
       "label": {
         "es": "usuarios concurrentes soportados",
         "en": "concurrent users supported"
       }
     },
     {
-      "value": "100+",
+      "value": 100,
+      "suffix": "+",
       "label": {
         "es": "coders mentoreados",
         "en": "coders mentored"
@@ -77,7 +79,8 @@
       "level": {
         "es": "Nativo",
         "en": "Native"
-      }
+      },
+      "code": "es"
     },
     {
       "name": {
@@ -87,7 +90,8 @@
       "level": {
         "es": "B2 — Intermedio alto",
         "en": "B2 — Upper intermediate"
-      }
+      },
+      "code": "en"
     }
   ],
   "stack": [
@@ -285,7 +289,10 @@
   ],
   "leadership": [
     {
-      "metric": "100+",
+      "metric": {
+        "value": 100,
+        "suffix": "+"
+      },
       "title": {
         "es": "Mentoría de coders",
         "en": "Coder mentoring"
@@ -296,7 +303,10 @@
       }
     },
     {
-      "metric": "30%",
+      "metric": {
+        "value": 30,
+        "suffix": "%"
+      },
       "title": {
         "es": "Evaluación y colocación",
         "en": "Evaluation and placement"
@@ -307,7 +317,10 @@
       }
     },
     {
-      "metric": "50+",
+      "metric": {
+        "value": 50,
+        "suffix": "+"
+      },
       "title": {
         "es": "Sesiones técnicas",
         "en": "Technical sessions"
@@ -318,7 +331,11 @@
       }
     },
     {
-      "metric": "−60%",
+      "metric": {
+        "value": 60,
+        "prefix": "−",
+        "suffix": "%"
+      },
       "title": {
         "es": "Estándares y revisión de código",
         "en": "Standards and code review"
@@ -329,7 +346,10 @@
       }
     },
     {
-      "metric": "10+",
+      "metric": {
+        "value": 10,
+        "suffix": "+"
+      },
       "title": {
         "es": "Proyectos integradores",
         "en": "Capstone projects"

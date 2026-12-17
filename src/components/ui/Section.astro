@@ -3,18 +3,25 @@ interface Props {
   id: string;
   title: string;
   intro?: string;
+  /** Número de sección (se muestra como "01 //"). */
+  n?: number;
 }
-const { id, title, intro } = Astro.props;
+const { id, title, intro, n } = Astro.props;
 ---
 
-<section id={id} aria-labelledby={`${id}-title`} class="pt-24">
-  <div class="reveal">
-    <h2 id={`${id}-title`} class="text-2xl tracking-tight sm:text-3xl">
+<section id={id} aria-labelledby={`${id}-title`} class="pt-20 sm:pt-28">
+  <header class="reveal">
+    {n !== undefined && (
+      <p class="mono text-accent text-sm" aria-hidden="true">
+        {String(n).padStart(2, '0')} <span class="text-muted">//</span>
+      </p>
+    )}
+    <h2 id={`${id}-title`} class="mt-1 text-2xl tracking-tight sm:text-3xl lg:text-4xl">
       {title}
     </h2>
     {intro && <p class="text-muted mt-3 max-w-2xl">{intro}</p>}
-  </div>
-  <div class="mt-10">
+  </header>
+  <div class="mt-8 sm:mt-10">
     <slot />
   </div>
 </section>

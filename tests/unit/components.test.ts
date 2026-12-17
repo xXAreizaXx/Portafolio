@@ -13,7 +13,7 @@ const project = {
   description: { es: 'Una demo', en: 'A demo' },
   role: { es: 'Líder', en: 'Lead' },
   highlights: [{ es: 'Logro uno', en: 'Win one' }],
-  metrics: [{ value: '10.000', label: { es: 'usuarios', en: 'users' } }],
+  metrics: [{ value: 10000, label: { es: 'usuarios', en: 'users' } }],
   stack: ['Astro'],
 };
 
@@ -25,7 +25,7 @@ describe('ProjectCard', () => {
     expect(html).toContain('A demo');
     expect(html).toContain('Jan 2024');
     expect(html).toContain('Win one');
-    expect(html).toContain('10.000');
+    expect(html).toContain('10,000');
     expect(html).not.toContain('Una demo');
   });
   it('la variante compacta muestra ícono y descripción sin métricas', async () => {
@@ -36,6 +36,7 @@ describe('ProjectCard', () => {
     expect(html).toContain('<svg');
     expect(html).toContain('Una demo');
     expect(html).not.toContain('10.000');
+    expect(html).not.toContain('10,000');
     expect(html).not.toContain('Logro uno');
   });
   it('oculta los enlaces ausentes y muestra los presentes', async () => {

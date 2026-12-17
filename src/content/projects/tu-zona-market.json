@@ -29,14 +29,16 @@
   ],
   "metrics": [
     {
-      "value": "10.000",
+      "value": 10000,
       "label": {
         "es": "usuarios concurrentes (pico)",
         "en": "concurrent users (peak)"
       }
     },
     {
-      "value": "−20%",
+      "value": 20,
+      "prefix": "−",
+      "suffix": "%",
       "label": {
         "es": "abandono del carrito",
         "en": "cart abandonment"

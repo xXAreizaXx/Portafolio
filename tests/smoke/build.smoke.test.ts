@@ -48,6 +48,21 @@ describe('smoke test del build', () => {
       expect(html, `#${id}`).toContain(`id="${id}"`);
     }
     expect(html.match(/<h1[ >]/g)).toHaveLength(1);
+    // Semántica: landmarks, fechas legibles por máquina, contacto en <address>.
+    for (const tag of [
+      '<header',
+      '<main',
+      '<footer',
+      '<address',
+      '<hgroup',
+      '<time datetime="2026-07"',
+    ]) {
+      expect(html, tag).toContain(tag);
+    }
+    expect(html.match(/<nav /g)?.length).toBeGreaterThanOrEqual(2);
+    expect(html).toContain('<dialog');
+    // Toda imagen decorativa/SVG de íconos va oculta a lectores de pantalla.
+    expect(html).not.toMatch(/<img(?![^>]*alt=)/);
     expect(html).toContain(`cv-${lang}.pdf`);
     expect(html).not.toContain('{{');
   });

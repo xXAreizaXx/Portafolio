@@ -10,6 +10,8 @@
     "en": "Jul 2026"
   },
   "end": null,
+  "startDate": "2026-07",
+  "endDate": null,
   "summary": {
     "es": "Programa intensivo de formación en software.",
     "en": "Intensive software training program."

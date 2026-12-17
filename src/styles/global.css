@@ -1,49 +1,90 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Paleta: neutros + un solo color de acento. */
+/* ───────── Paleta "editor de código" ─────────
+   Oscuro: fondo tipo terminal + verde fósforo como acento; azul/violeta/ámbar
+   como colores de sintaxis (enlaces, etiquetas, números). */
 :root {
-  --bg: #fafaf9;
+  --bg: #f6f8fa;
   --surface: #ffffff;
-  --fg: #18181b;
-  --muted: #52525b;
-  --line: #e4e4e7;
-  --accent: #4338ca;
-  --accent-soft: #eef2ff;
+  --surface-2: #eef1f5;
+  --fg: #1f2328;
+  --muted: #57606a;
+  --line: #d0d7de;
+  --accent: #0a7d55;
   --accent-contrast: #ffffff;
+  --accent-soft: rgb(10 125 85 / 0.1);
+  --link: #0550ae;
+  --violet: #6f42c1;
+  --amber: #8a5a00;
+  --glow: rgb(10 125 85 / 0.14);
   color-scheme: light;
 }
 
 :root.dark {
-  --bg: #0b0c10;
-  --surface: #12141a;
-  --fg: #f4f4f5;
-  --muted: #a1a1aa;
-  --line: #26272e;
-  --accent: #a5b4fc;
-  --accent-soft: #1b1d3a;
-  --accent-contrast: #0b0c10;
+  --bg: #0a0e14;
+  --surface: #0f1620;
+  --surface-2: #131c28;
+  --fg: #e6edf3;
+  --muted: #93a1b3;
+  --line: #1e2937;
+  --accent: #3ddc97;
+  --accent-contrast: #04140c;
+  --accent-soft: rgb(61 220 151 / 0.12);
+  --link: #7cc4ff;
+  --violet: #b794f6;
+  --amber: #f2b45a;
+  --glow: rgb(61 220 151 / 0.16);
   color-scheme: dark;
+}
+
+/* Easter egg (Konami o paleta de comandos): todo en verde fósforo. */
+:root.hacker {
+  --bg: #000000;
+  --surface: #030d06;
+  --surface-2: #05150a;
+  --fg: #b6ffcf;
+  --muted: #4fbf7a;
+  --line: #0f3d22;
+  --accent: #00ff66;
+  --accent-contrast: #000000;
+  --accent-soft: rgb(0 255 102 / 0.12);
+  --link: #00ff66;
+  --violet: #00ff66;
+  --amber: #00ff66;
+  --glow: rgb(0 255 102 / 0.2);
+  color-scheme: dark;
+}
+:root.hacker body {
+  font-family: var(--font-mono);
 }
 
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-accent-contrast: var(--accent-contrast);
+  --color-link: var(--link);
+  --color-violet: var(--violet);
+  --color-amber: var(--amber);
+  --breakpoint-xs: 30rem;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
   }
   body {
     background: var(--bg);
@@ -52,6 +93,7 @@
     font-size: 1rem;
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
     transition:
       background-color 0.25s ease,
       color 0.25s ease;
@@ -62,9 +104,17 @@
   h3,
   strong {
     font-weight: 600;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
   a {
     text-underline-offset: 3px;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-contrast);
   }
   :focus-visible {
     outline: 2px solid var(--accent);
@@ -73,20 +123,353 @@
   }
 }
 
-/* Texto que aún debe completarse ({{...}}): visible para el autor, sutil para el lector. */
-.pending {
-  border-bottom: 1px dashed var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
-  border-radius: 3px;
-  padding-inline: 0.2em;
+@layer components {
+  /* Texto monoespaciado para etiquetas, métricas y "código". */
+  .mono {
+    font-family: var(--font-mono);
+    font-feature-settings: 'calt' 1;
+  }
+
+  /* Fondo de cuadrícula tipo plano de ingeniería, con desvanecido. */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+    opacity: 0.55;
+  }
+
+  /* Resplandor que sigue al cursor (variables --mx / --my las fija el script). */
+  .glow::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      520px circle at var(--mx, 70%) var(--my, 20%),
+      var(--glow),
+      transparent 70%
+    );
+    transition: opacity 0.3s ease;
+  }
+
+  /* Tarjeta con foco de luz y leve inclinación 3D (script: tilt.ts). */
+  .spot {
+    position: relative;
+    isolation: isolate;
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition:
+      transform 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+    will-change: transform;
+  }
+  .spot::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      320px circle at var(--sx, 50%) var(--sy, 50%),
+      var(--accent-soft),
+      transparent 65%
+    );
+    transition: opacity 0.25s ease;
+  }
+  .spot:hover {
+    border-color: var(--accent);
+    box-shadow: 0 12px 40px -18px var(--accent);
+  }
+  .spot:hover::before {
+    opacity: 1;
+  }
+  .spot.is-tilting {
+    transition:
+      transform 0.06s linear,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  /* Etiqueta de tecnología. */
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    padding: 0.1rem 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--violet);
+    background: var(--surface-2);
+    transition:
+      transform 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .chip:hover {
+    transform: translateY(-2px);
+    border-color: var(--violet);
+  }
+
+  /* Botones. */
+  .btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.5rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-contrast);
+    box-shadow: 0 8px 24px -10px var(--accent);
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.35) 50%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+  }
+  .btn-primary:hover::after {
+    transform: translateX(120%);
+    transition: transform 0.7s ease;
+  }
+  .btn-ghost {
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .btn-ghost:hover {
+    border-color: var(--accent);
+  }
+
+  /* Botón de icono redondo (tema, idioma, menú). */
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    padding-inline: 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    background: var(--surface);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+  .icon-btn:hover {
+    color: var(--fg);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .kbd {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 0.05rem 0.4rem;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    color: var(--muted);
+    background: var(--surface-2);
+  }
+
+  /* Texto con degradado animado (nombre en el hero). */
+  .gradient-text {
+    background: linear-gradient(
+      100deg,
+      var(--fg) 10%,
+      var(--accent) 45%,
+      var(--link) 70%,
+      var(--fg) 95%
+    );
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 9s ease-in-out infinite alternate;
+  }
+
+  /* Ventana de terminal del hero: se "escribe" sola, solo con CSS. */
+  .terminal-line {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.9;
+    white-space: nowrap;
+  }
+  .type {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    white-space: nowrap;
+    width: calc(var(--n) * 1ch);
+  }
+  .caret {
+    display: inline-block;
+    width: 0.55ch;
+    height: 1.1em;
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    background: var(--accent);
+  }
+
+  /* Cinta de tecnologías. */
+  .marquee {
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 48s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Símbolos de código flotando en el fondo del hero. */
+  .float-sym {
+    position: absolute;
+    font-family: var(--font-mono);
+    color: var(--accent);
+    opacity: 0.16;
+    user-select: none;
+    animation: float 9s ease-in-out infinite;
+  }
+
+  /* Barra de progreso de lectura. */
+  .progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    height: 3px;
+    transform-origin: 0 50%;
+    transform: scaleX(var(--p, 0));
+    background: linear-gradient(90deg, var(--accent), var(--link));
+  }
+
+  /* Paleta de comandos (⌘/Ctrl + K). */
+  dialog.palette {
+    width: min(36rem, calc(100vw - 2rem));
+    max-height: min(32rem, 80dvh);
+    margin: 12dvh auto auto;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    color: var(--fg);
+    background: var(--surface);
+    box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.6);
+    overflow: hidden;
+  }
+  dialog.palette::backdrop {
+    background: rgb(5 8 12 / 0.55);
+    backdrop-filter: blur(4px);
+  }
+  dialog.palette[open] {
+    animation: pop 0.18s ease-out;
+  }
+  .palette-option[aria-selected='true'] {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: max(1.5rem, env(safe-area-inset-bottom));
+    z-index: 70;
+    transform: translate(-50%, 1rem);
+    opacity: 0;
+    pointer-events: none;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease;
+  }
+  .toast.is-on {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
 }
 
-/* Aparición al hacer scroll: solo si hay JS y el usuario no pidió menos movimiento. */
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes shimmer {
+  to {
+    background-position: 100% 0;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-18px) rotate(4deg);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+@keyframes typing {
+  from {
+    width: 0;
+  }
+}
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ───────── Movimiento (solo si el usuario no pidió menos) ───────── */
 @media (prefers-reduced-motion: no-preference) {
   .js .reveal {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(18px);
     transition:
       opacity 0.6s ease,
       transform 0.6s ease;
@@ -97,6 +480,16 @@
     transform: none;
   }
 
+  .type {
+    animation: typing calc(var(--n) * 0.055s) steps(var(--n), end) var(--d, 0s) backwards;
+  }
+  .terminal-out {
+    animation: show 0.01s linear var(--d, 0s) backwards;
+  }
+  .caret {
+    animation: blink 1s steps(1) infinite;
+  }
+
   /* Transición suave entre idiomas (navegación entre documentos). */
   @view-transition {
     navigation: auto;
@@ -105,15 +498,53 @@
   ::view-transition-new(root) {
     animation-duration: 0.28s;
   }
+
+  /* Cambio de tema: círculo que se expande desde el botón. */
+  html.theme-vt::view-transition-old(root),
+  html.theme-vt::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  html.theme-vt::view-transition-new(root) {
+    z-index: 2;
+  }
+  html.theme-vt::view-transition-old(root) {
+    z-index: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  .gradient-text {
+    animation: none;
+  }
+  .marquee {
+    mask-image: none;
+  }
+  .marquee-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.5rem;
+  }
+  .marquee-track [data-dup] {
+    display: none;
+  }
+  .float-sym {
+    animation: none;
+  }
   * {
     transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Sin hover real (móvil/tablet táctil): sin inclinación 3D. */
+@media (hover: none) {
+  .spot {
+    transform: none;
   }
 }
 

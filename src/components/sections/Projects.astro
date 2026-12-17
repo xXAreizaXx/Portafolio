@@ -14,20 +14,29 @@ const featured = entries.filter((e) => e.data.featured);
 const more = entries.filter((e) => !e.data.featured);
 ---
 
-<Section id="projects" title={t.sections.projects} intro={t.sections.projectsIntro}>
-  <div class="grid gap-6 md:grid-cols-2">
+<Section id="projects" n={4} title={t.sections.projects} intro={t.sections.projectsIntro}>
+  <ul class="grid gap-4 sm:gap-6 md:grid-cols-2" role="list">
     {featured.map(({ data }, i) => (
-      <ProjectCard project={data} locale={locale} delay={(i % 2) * 80} />
+      <li class="reveal" style={`--reveal-delay:${(i % 2) * 80}ms`}>
+        <ProjectCard project={data} locale={locale} />
+      </li>
     ))}
-  </div>
+  </ul>
   {more.length > 0 && (
-    <>
-      <h3 class="reveal mt-16 text-xl tracking-tight">{t.sections.projectsMore}</h3>
-      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <section aria-labelledby="projects-more" class="mt-14 sm:mt-16">
+      <h3 id="projects-more" class="reveal mono text-lg tracking-tight">
+        <span class="text-violet" aria-hidden="true">
+          const{' '}
+        </span>
+        {t.sections.projectsMore}
+      </h3>
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3" role="list">
         {more.map(({ data }, i) => (
-          <ProjectCard project={data} locale={locale} variant="compact" delay={(i % 3) * 60} />
+          <li class="reveal" style={`--reveal-delay:${(i % 3) * 60}ms`}>
+            <ProjectCard project={data} locale={locale} variant="compact" />
+          </li>
         ))}
-      </div>
-    </>
+      </ul>
+    </section>
   )}
 </Section>

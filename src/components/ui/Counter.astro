@@ -1,0 +1,19 @@
+---
+import { formatMetric, type Metric } from '../../lib/metrics';
+import type { Locale } from '../../i18n/utils';
+
+interface Props extends Metric {
+  locale: Locale;
+}
+const { locale, ...metric } = Astro.props;
+---
+
+<span
+  data-counter
+  data-value={metric.value}
+  data-prefix={metric.prefix}
+  data-suffix={metric.suffix}
+  data-locale={locale}
+>
+  {formatMetric(metric, locale)}
+</span>

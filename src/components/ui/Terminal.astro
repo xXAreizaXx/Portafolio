@@ -1,0 +1,51 @@
+---
+import { getDictionary, type Locale } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+
+// Cada línea se "teclea" en cadena: calculamos el retraso acumulado.
+const CHAR = 0.055;
+let clock = 0.6;
+const lines = t.hero.terminal.map((line) => {
+  const cmdDelay = clock;
+  clock += line.cmd.length * CHAR + 0.25;
+  const outDelay = clock;
+  clock += 0.35;
+  return { ...line, cmdDelay, outDelay };
+});
+---
+
+<!-- Decorativo: su contenido ya está en el texto de la página. -->
+<div
+  aria-hidden="true"
+  class="border-line bg-surface mx-auto w-full max-w-xl overflow-hidden rounded-xl border shadow-2xl shadow-black/20 lg:mx-0"
+>
+  <div class="border-line bg-surface-2 flex items-center gap-2 border-b px-4 py-2.5">
+    <span class="h-3 w-3 rounded-full bg-[#ff5f57]"></span>
+    <span class="h-3 w-3 rounded-full bg-[#febc2e]"></span>
+    <span class="h-3 w-3 rounded-full bg-[#28c840]"></span>
+    <span class="mono text-muted ml-3 truncate text-xs">{t.hero.terminalTitle}</span>
+  </div>
+  <div class="overflow-x-auto px-4 py-4 sm:px-5">
+    {lines.map((line) => (
+      <div>
+        <p class="terminal-line">
+          <span class="text-accent">$</span>{' '}
+          <span class="type" style={`--n:${line.cmd.length};--d:${line.cmdDelay}s`}>
+            {line.cmd}
+          </span>
+        </p>
+        <p class="terminal-line terminal-out text-muted" style={`--d:${line.outDelay}s`}>
+          {line.out}
+        </p>
+      </div>
+    ))}
+    <p class="terminal-line">
+      <span class="text-accent">$</span> <span class="caret"></span>
+    </p>
+  </div>
+</div>

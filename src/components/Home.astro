@@ -9,6 +9,7 @@ import Projects from './sections/Projects.astro';
 import Leadership from './sections/Leadership.astro';
 import Credentials from './sections/Credentials.astro';
 import Contact from './sections/Contact.astro';
+import Marquee from './ui/Marquee.astro';
 import { cvAvailable, cvFileName } from '../lib/cv';
 import { buildPersonJsonLd } from '../lib/jsonld';
 import { getDictionary, localePath, pick, withBase, type Locale } from '../i18n/utils';
@@ -24,6 +25,15 @@ if (!profileEntry) throw new Error('Falta src/content/profile/profile.json');
 const profile = profileEntry.data;
 const experience = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+const techNames = [
+  ...new Set(
+    profile.stack
+      .filter((g) => ['languages', 'frontend', 'ui', 'backend', 'tooling'].includes(g.id))
+      .flatMap((g) => g.items.map((i) => (typeof i.name === 'string' ? i.name : undefined)))
+      .filter((n): n is string => Boolean(n)),
+  ),
+];
 
 const showCv = cvAvailable(locale);
 const cvHref = withBase(cvFileName(locale));
@@ -43,22 +53,24 @@ const jsonLd = buildPersonJsonLd({
 });
 ---
 
-<Layout locale={locale} jsonLd={jsonLd}>
+<Layout locale={locale} jsonLd={jsonLd} links={profile.links} cvHref={showCv ? cvHref : undefined}>
   <Hero
     locale={locale}
     name={profile.name}
     headline={headline}
     valueProp={String(pick(profile.valueProp, locale))}
     location={profile.location}
-    stats={profile.stats.map((x) => ({ value: x.value, label: String(pick(x.label, locale)) }))}
+    stats={profile.stats.map((x) => ({ ...x, label: String(pick(x.label, locale)) }))}
     showCv={showCv}
     cvHref={cvHref}
   />
+  <Marquee label={t.marquee} items={techNames} />
   <About
     locale={locale}
     paragraphs={profile.about[locale]}
     strengths={profile.strengths.map((x) => String(pick(x, locale)))}
     languages={profile.languages.map((l) => ({
+      code: l.code,
       name: String(pick(l.name, locale)),
       level: String(pick(l.level, locale)),
     }))}

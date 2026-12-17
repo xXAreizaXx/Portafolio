@@ -1,0 +1,29 @@
+---
+interface Props {
+  label: string;
+  items: string[];
+}
+const { label, items } = Astro.props;
+---
+
+<section aria-label={label} class="border-line mt-16 border-y py-5">
+  <div class="marquee overflow-hidden">
+    <div class="marquee-track">
+      {[false, true].map((dup) => (
+        <ul
+          class="mono text-muted flex shrink-0 items-center gap-8 pr-8 text-sm"
+          {...(dup ? { 'aria-hidden': 'true', 'data-dup': '' } : {})}
+        >
+          {items.map((item) => (
+            <li class="hover:text-accent flex items-center gap-2 whitespace-nowrap transition-colors">
+              <span class="text-accent" aria-hidden="true">
+                ▹
+              </span>
+              {item}
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>

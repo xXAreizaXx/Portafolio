@@ -10,6 +10,8 @@
     "en": "Mar 2024"
   },
   "end": null,
+  "startDate": "2024-03",
+  "endDate": null,
   "summary": {
     "es": "CMS para la gestión de contratos en la industria musical.",
     "en": "CMS for contract management in the music industry."

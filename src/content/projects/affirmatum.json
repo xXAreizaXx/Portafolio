@@ -25,14 +25,17 @@
   ],
   "metrics": [
     {
-      "value": "15+",
+      "value": 15,
+      "suffix": "+",
       "label": {
         "es": "instituciones",
         "en": "institutions"
       }
     },
     {
-      "value": "+30%",
+      "value": 30,
+      "prefix": "+",
+      "suffix": "%",
       "label": {
         "es": "retención en el piloto",
         "en": "pilot retention"

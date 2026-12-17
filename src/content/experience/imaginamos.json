@@ -13,6 +13,8 @@
     "es": "Feb 2026",
     "en": "Feb 2026"
   },
+  "startDate": "2024-12",
+  "endDate": "2026-02",
   "summary": {
     "es": "Lideré el frontend de plataformas de e-commerce, una PWA multirol y una app fintech.",
     "en": "Led the frontend of e-commerce platforms, a multi-role PWA and a fintech app."

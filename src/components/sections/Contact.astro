@@ -12,6 +12,7 @@ interface Props {
 }
 const { locale, links, showCv, cvHref } = Astro.props;
 const t = getDictionary(locale);
+const cvName = `CV-Jorge-Areiza-${locale.toUpperCase()}.pdf`;
 
 // Un enlace aún pendiente se muestra resaltado y sin href (nunca un enlace roto).
 const items = [
@@ -21,34 +22,49 @@ const items = [
 ] as const;
 ---
 
-<Section id="contact" title={t.sections.contact} intro={t.sections.contactIntro}>
-  <ul class="reveal grid gap-4 sm:grid-cols-3">
-    {items.map((item) => (
-      <li class="border-line bg-surface rounded-2xl border p-5">
-        <p class="text-muted text-xs tracking-wide uppercase">{item.label}</p>
-        {isPending(item.value) ? (
-          <p class="mt-1 text-sm break-all">
-            <PendingText text={item.value} locale={locale} />
-          </p>
-        ) : (
-          <a
-            href={item.href}
-            class="text-accent mt-1 block text-sm break-all"
-            {...(item.key === 'email' ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
-          >
-            {item.key === 'email' ? item.value : item.value.replace(/^https?:\/\//, '')}
-          </a>
-        )}
-      </li>
-    ))}
-  </ul>
+<Section id="contact" n={7} title={t.sections.contact} intro={t.sections.contactIntro}>
+  <address class="reveal not-italic">
+    <ul class="grid gap-3 sm:grid-cols-3 sm:gap-4" role="list">
+      {items.map((item) => (
+        <li class="border-line bg-surface hover:border-accent min-w-0 rounded-2xl border p-5 transition-colors">
+          <p class="mono text-muted text-xs tracking-wide uppercase">{item.label}</p>
+          {isPending(item.value) ? (
+            <p class="mt-1 text-sm break-all">
+              <PendingText text={item.value} locale={locale} />
+            </p>
+          ) : (
+            <div class="mt-1 flex items-center justify-between gap-3">
+              <a
+                href={item.href}
+                class="text-link min-w-0 text-sm break-all"
+                {...(item.key === 'email'
+                  ? {}
+                  : { target: '_blank', rel: 'me noopener noreferrer' })}
+              >
+                {item.key === 'email'
+                  ? item.value
+                  : item.value.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
+              </a>
+              {item.key === 'email' && (
+                <button
+                  type="button"
+                  data-copy={item.value}
+                  data-toast={t.toast.copied}
+                  data-done={t.contact.copied}
+                  class="mono border-line text-muted hover:border-accent hover:text-accent min-h-9 shrink-0 rounded-full border px-3 text-xs transition-colors"
+                >
+                  <span data-copy-label>{t.contact.copy}</span>
+                </button>
+              )}
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+  </address>
   {showCv && (
     <p class="reveal mt-8">
-      <a
-        href={cvHref}
-        download={`CV-Jorge-Areiza-${locale.toUpperCase()}.pdf`}
-        class="bg-accent text-accent-contrast inline-block rounded-full px-6 py-3 text-sm font-semibold no-underline transition hover:opacity-90"
-      >
+      <a href={cvHref} download={cvName} class="btn btn-primary">
         {t.contact.cv}
       </a>
     </p>

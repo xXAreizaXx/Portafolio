@@ -1,5 +1,6 @@
 ---
 import Section from '../ui/Section.astro';
+import Counter from '../ui/Counter.astro';
 import PendingText from '../ui/PendingText.astro';
 import { getDictionary, pick, type Locale } from '../../i18n/utils';
 import type { CollectionEntry } from 'astro:content';
@@ -12,19 +13,27 @@ const { locale, items } = Astro.props;
 const t = getDictionary(locale);
 ---
 
-<Section id="leadership" title={t.sections.leadership}>
-  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+<Section id="leadership" n={5} title={t.sections.leadership}>
+  <ul class="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3" role="list">
     {items.map((item, i) => (
-      <div
-        class="reveal border-line bg-surface rounded-2xl border p-6"
-        style={`--reveal-delay:${(i % 3) * 80}ms`}
-      >
-        {item.metric && <p class="text-accent text-3xl tracking-tight">{item.metric}</p>}
-        <h3 class="mt-1 text-lg tracking-tight">{String(pick(item.title, locale))}</h3>
-        <p class="text-muted mt-2 text-sm">
-          <PendingText text={String(pick(item.description, locale))} locale={locale} />
-        </p>
-      </div>
+      <li class="reveal" style={`--reveal-delay:${(i % 3) * 80}ms`}>
+        <article data-tilt class="spot border-line bg-surface h-full rounded-2xl border p-5 sm:p-6">
+          {item.metric && (
+            <p class="mono text-amber text-3xl" aria-hidden="true">
+              <Counter
+                value={item.metric.value}
+                prefix={item.metric.prefix}
+                suffix={item.metric.suffix}
+                locale={locale}
+              />
+            </p>
+          )}
+          <h3 class="mt-1 text-lg tracking-tight">{String(pick(item.title, locale))}</h3>
+          <p class="text-muted mt-2 text-sm">
+            <PendingText text={String(pick(item.description, locale))} locale={locale} />
+          </p>
+        </article>
+      </li>
     ))}
-  </div>
+  </ul>
 </Section>

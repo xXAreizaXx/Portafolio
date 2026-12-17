@@ -1,15 +1,18 @@
 ---
 import '../styles/global.css';
 import { getDictionary, localePath, otherLocale, withBase, type Locale } from '../i18n/utils';
+import type { PaletteCommand } from '../lib/palette';
 import ThemeToggle from '../components/ui/ThemeToggle.astro';
 import LangSwitch from '../components/ui/LangSwitch.astro';
 
 interface Props {
   locale: Locale;
   jsonLd?: Record<string, unknown>;
+  links: { github: string; linkedin: string; email: string };
+  cvHref?: string | undefined;
 }
 
-const { locale, jsonLd } = Astro.props;
+const { locale, jsonLd, links, cvHref } = Astro.props;
 const t = getDictionary(locale);
 const site = Astro.site ?? new URL('http://localhost:4321');
 const canonical = new URL(localePath(locale), site).href;
@@ -27,23 +30,97 @@ const sections = [
   'credentials',
   'contact',
 ] as const;
+
+const hasEmail = !links.email.includes('{{');
+const commands: PaletteCommand[] = [
+  ...sections.map((id) => ({
+    id: `go-${id}`,
+    label: t.nav[id],
+    group: t.palette.groups.go,
+    href: `#${id}`,
+  })),
+  {
+    id: 'theme',
+    label: t.palette.actions.theme,
+    group: t.palette.groups.actions,
+    action: 'theme',
+    keywords: 'dark light oscuro claro tema theme',
+  },
+  {
+    id: 'lang',
+    label: t.palette.actions.lang,
+    group: t.palette.groups.actions,
+    href: localePath(otherLocale(locale)),
+    keywords: 'idioma language english español',
+  },
+  {
+    id: 'hacker',
+    label: t.palette.actions.hacker,
+    group: t.palette.groups.actions,
+    action: 'hacker',
+    keywords: 'matrix green verde',
+  },
+  ...(hasEmail
+    ? [
+        {
+          id: 'copy-email',
+          label: t.palette.actions.copyEmail,
+          group: t.palette.groups.actions,
+          action: 'copy-email',
+          keywords: 'email correo mail',
+        },
+      ]
+    : []),
+  ...(cvHref
+    ? [
+        {
+          id: 'cv',
+          label: t.palette.actions.cv,
+          group: t.palette.groups.links,
+          href: cvHref,
+          action: 'download',
+          keywords: 'resume curriculum pdf',
+        },
+      ]
+    : []),
+  {
+    id: 'github',
+    label: t.palette.actions.github,
+    group: t.palette.groups.links,
+    href: links.github,
+    action: 'external',
+  },
+  {
+    id: 'linkedin',
+    label: t.palette.actions.linkedin,
+    group: t.palette.groups.links,
+    href: links.linkedin,
+    action: 'external',
+  },
+].filter((c) => !c.href?.includes('{{'));
+const paletteData = {
+  commands,
+  email: hasEmail ? links.email : undefined,
+  toastCopied: t.toast.copied,
+};
 ---
 
 <!doctype html>
 <html lang={locale}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{t.meta.title}</title>
     <meta name="description" content={t.meta.description} />
+    <meta name="author" content="Jorge Areiza" />
     <link rel="canonical" href={canonical} />
     {alternates.map((a) => (
       <link rel="alternate" hreflang={a.lang} href={a.href} />
     ))}
     <link rel="alternate" hreflang="x-default" href={alternates[0]?.href} />
     <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
-    <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0e14" media="(prefers-color-scheme: dark)" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Jorge Areiza" />
@@ -80,38 +157,98 @@ const sections = [
     </script>
   </head>
   <body>
+    <div class="progress" data-progress aria-hidden="true"></div>
     <a
       href="#main"
-      class="focus:bg-accent focus:text-accent-contrast sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:px-4 focus:py-2"
+      class="focus:bg-accent focus:text-accent-contrast sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[80] focus:rounded-md focus:px-4 focus:py-2"
     >
       {t.nav.skip}
     </a>
-    <header class="border-line bg-bg/85 sticky top-0 z-40 border-b backdrop-blur">
-      <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-3">
-        <a href={localePath(locale)} class="font-semibold tracking-tight no-underline">
-          JA
+
+    <header class="border-line bg-bg/80 sticky top-0 z-40 border-b backdrop-blur-md">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2 sm:px-6">
+        <a
+          href={localePath(locale)}
+          class="mono font-semibold tracking-tight no-underline"
+          aria-label="Jorge Areiza"
+        >
+          <span class="text-muted">&lt;</span>
+          <span class="text-accent">JA</span>
+          <span class="text-muted"> /&gt;</span>
         </a>
-        <nav aria-label={t.nav.menu} class="hidden md:block">
-          <ul class="text-muted flex gap-6 text-sm">
+
+        <nav aria-label={t.nav.menu} class="hidden lg:block">
+          <ul class="text-muted flex gap-1 text-sm">
             {sections.map((id) => (
               <li>
-                <a href={`#${id}`} class="hover:text-fg no-underline transition-colors">
+                <a
+                  href={`#${id}`}
+                  data-nav-link
+                  class="hover:text-fg aria-[current=true]:text-accent rounded-md px-3 py-2 no-underline transition-colors"
+                >
                   {t.nav[id]}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
+
         <div class="flex items-center gap-2">
+          <button
+            type="button"
+            data-palette-open
+            class="icon-btn mono gap-2"
+            aria-label={t.palette.open}
+            title={t.palette.open}
+          >
+            <span aria-hidden="true">⌘</span>
+            <span class="kbd hidden sm:inline" aria-hidden="true">
+              K
+            </span>
+          </button>
           <LangSwitch locale={locale} target={otherLocale(locale)} />
           <ThemeToggle label={t.theme.toggle} />
+          <button
+            type="button"
+            data-menu-toggle
+            data-label-open={t.nav.open}
+            data-label-close={t.nav.close}
+            aria-controls="mobile-menu"
+            aria-expanded="false"
+            aria-label={t.nav.open}
+            class="icon-btn lg:hidden"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+          </button>
         </div>
       </div>
-      <nav aria-label={t.nav.menu} class="border-line overflow-x-auto border-t md:hidden">
-        <ul class="text-muted flex gap-5 px-6 py-2 text-sm whitespace-nowrap">
+
+      <nav
+        id="mobile-menu"
+        data-menu
+        hidden
+        aria-label={t.nav.menu}
+        class="border-line bg-bg/95 border-t lg:hidden"
+      >
+        <ul class="mx-auto grid max-w-6xl gap-1 px-4 py-3 sm:grid-cols-2 sm:px-6">
           {sections.map((id) => (
             <li>
-              <a href={`#${id}`} class="no-underline">
+              <a
+                href={`#${id}`}
+                data-nav-link
+                class="hover:bg-accent-soft aria-[current=true]:text-accent flex min-h-11 items-center rounded-lg px-3 no-underline"
+              >
                 {t.nav[id]}
               </a>
             </li>
@@ -119,60 +256,68 @@ const sections = [
         </ul>
       </nav>
     </header>
-    <main id="main" class="mx-auto max-w-5xl px-6">
+
+    <main id="main" class="mx-auto max-w-6xl px-4 sm:px-6">
       <slot />
     </main>
+
     <footer class="border-line text-muted mt-24 border-t py-8 text-sm">
-      <div class="mx-auto max-w-5xl px-6">
+      <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <p>
-          © {new Date().getFullYear()} Jorge Areiza. {t.footer.rights} {t.footer.built}
+          © {new Date().getFullYear()} Jorge Areiza. {t.footer.rights}
+        </p>
+        <p class="mono text-xs">
+          <span class="text-accent">$</span> {t.footer.built}
+          <a href="#main" class="text-link ml-3 underline">
+            ↑ {t.nav.top}
+          </a>
         </p>
       </div>
     </footer>
 
+    <dialog class="palette" aria-label={t.palette.title}>
+      <div class="border-line flex items-center gap-3 border-b px-4">
+        <span class="mono text-accent" aria-hidden="true">
+          &gt;
+        </span>
+        <input
+          type="text"
+          role="combobox"
+          aria-expanded="true"
+          aria-controls="palette-list"
+          aria-autocomplete="list"
+          aria-label={t.palette.title}
+          placeholder={t.palette.placeholder}
+          autocomplete="off"
+          spellcheck="false"
+          class="placeholder:text-muted h-14 w-full bg-transparent text-base outline-none"
+        />
+      </div>
+      <ul
+        id="palette-list"
+        role="listbox"
+        aria-label={t.palette.title}
+        class="max-h-[50dvh] overflow-y-auto py-1"
+      ></ul>
+      <p data-empty hidden class="text-muted px-4 py-6 text-center text-sm">
+        {t.palette.empty}
+      </p>
+      <p class="border-line text-muted mono hidden border-t px-4 py-2 text-xs sm:block">
+        {t.palette.hint}
+      </p>
+    </dialog>
+    <script id="palette-data" type="application/json" set:html={JSON.stringify(paletteData)} />
+    <div
+      id="toast"
+      class="toast"
+      role="status"
+      aria-live="polite"
+      data-hacker-on={t.toast.hacker}
+      data-hacker-off={t.toast.hackerOff}
+    ></div>
+
     <script>
-      // Aparición al hacer scroll.
-      const items = document.querySelectorAll<HTMLElement>('.reveal');
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                io.unobserve(entry.target);
-              }
-            }
-          },
-          { threshold: 0.12, rootMargin: '0px 0px -5% 0px' },
-        );
-        items.forEach((el) => io.observe(el));
-      } else {
-        items.forEach((el) => el.classList.add('is-visible'));
-      }
-
-      // Toggle de tema.
-      document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const dark = document.documentElement.classList.toggle('dark');
-          btn.setAttribute('aria-pressed', String(dark));
-          try {
-            localStorage.setItem('theme', dark ? 'dark' : 'light');
-          } catch {
-            /* almacenamiento no disponible */
-          }
-        });
-        btn.setAttribute(
-          'aria-pressed',
-          String(document.documentElement.classList.contains('dark')),
-        );
-      });
-
-      // Al cambiar de idioma, conserva la sección actual.
-      document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]').forEach((link) => {
-        link.addEventListener('click', () => {
-          link.hash = location.hash;
-        });
-      });
+      import '../scripts/main';
     </script>
   </body>
 </html>

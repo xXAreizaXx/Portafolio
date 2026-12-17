@@ -13,6 +13,8 @@
     "es": "Dic 2022",
     "en": "Dec 2022"
   },
+  "startDate": "2022-03",
+  "endDate": "2022-12",
   "summary": {
     "es": "Software de una startup: CMS y app móvil.",
     "en": "Startup software: CMS and mobile app."

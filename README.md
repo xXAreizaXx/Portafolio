@@ -28,6 +28,28 @@ npm run dev
 
 Husky ejecuta `lint-staged` en cada commit y `commitlint` valida [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`…).
 
+## Diseño e interacciones
+
+Paleta "editor de código": fondo tipo terminal, verde fósforo como acento y azul / violeta / ámbar como colores de sintaxis. Los tokens están en `src/styles/global.css` (`:root`, `:root.dark`, `:root.hacker`).
+
+| Interacción                       | Dónde / cómo                                                                   |
+| --------------------------------- | ------------------------------------------------------------------------------ |
+| Terminal que se "teclea" sola     | `ui/Terminal.astro` (solo CSS; texto en `i18n/*.json` → `hero.terminal`)       |
+| Contadores animados               | `ui/Counter.astro` + `scripts/counters.ts` (valores numéricos en el contenido) |
+| Paleta de comandos `Ctrl/⌘ + K`   | `scripts/palette.ts` (secciones, tema, idioma, copiar correo, CV, enlaces)     |
+| Cambio de tema con círculo        | `scripts/theme.ts` (View Transitions; sin animación si hay reduced-motion)     |
+| Tarjetas con inclinación 3D y luz | `scripts/pointer.ts` (`data-tilt`; solo con ratón, no en táctil)               |
+| Cinta de tecnologías              | `ui/Marquee.astro` (se pausa con hover; estática con reduced-motion)           |
+| Barra de progreso y scrollspy     | `scripts/scroll.ts`                                                            |
+| Copiar correo con aviso           | `scripts/copy.ts`                                                              |
+| Modo hacker (huevo de pascua)     | `↑↑↓↓←→←→ B A` o desde la paleta de comandos                                   |
+
+Todo respeta `prefers-reduced-motion` y el contenido es visible sin JavaScript.
+
+### Responsive y accesibilidad
+
+Mobile-first con breakpoints `sm` / `md` / `lg`; menú de hamburguesa por debajo de `lg`, botones táctiles de 44 px y sin desbordamiento horizontal desde 320 px hasta pantallas grandes. HTML semántico: landmarks (`header`, `nav`, `main`, `footer`), `hgroup`, `time datetime`, `address`, `dl` para métricas y `aria-current` en la navegación. axe-core (WCAG 2.1 AA) sin violaciones en ES/EN y claro/oscuro.
+
 ## Estructura
 
 ```
@@ -38,6 +60,8 @@ src/content/                   Contenido editable (experience/, projects/, profi
 src/content.config.ts          Esquemas Zod de las colecciones
 src/i18n/                      es.json, en.json y utilidades
 src/layouts/ · src/pages/      Layout y rutas (/ y /en/)
+src/scripts/                   JS del cliente por módulo (tema, paleta, tilt…)
+src/lib/                       Utilidades puras (métricas, paleta, JSON-LD…)
 tests/{unit,smoke}/            Vitest
 docs/analisis-mercado.md       Brechas de habilidades vs. perfil
 ```

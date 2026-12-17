@@ -12,14 +12,37 @@
     "credentials": "Education",
     "contact": "Contact",
     "menu": "Main navigation",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "open": "Open menu",
+    "close": "Close menu",
+    "top": "Back to top"
   },
   "hero": {
     "available": "Open to remote roles",
     "greeting": "Hi, I'm",
     "viewProjects": "View projects",
     "downloadCv": "Download CV",
-    "markets": "LatAm · Europe · English / Español"
+    "markets": "LatAm · Europe · English / Español",
+    "terminalTitle": "jorge@medellin: ~",
+    "terminal": [
+      {
+        "cmd": "whoami",
+        "out": "jorge-areiza"
+      },
+      {
+        "cmd": "cat role.txt",
+        "out": "Tech Lead · Frontend Lead"
+      },
+      {
+        "cmd": "ls stack/",
+        "out": "react next.js typescript expo"
+      },
+      {
+        "cmd": "cat status.txt",
+        "out": "open to remote roles ✓"
+      }
+    ],
+    "scroll": "Scroll"
   },
   "sections": {
     "about": "About me",
@@ -75,7 +98,9 @@
     "email": "Email",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "cv": "Download CV"
+    "cv": "Download CV",
+    "copy": "Copy",
+    "copied": "Copied"
   },
   "footer": {
     "built": "Built with Astro and Tailwind CSS.",
@@ -90,5 +115,32 @@
     "switch": "Switch to Spanish",
     "label": "ES"
   },
-  "pending": "To be completed"
+  "pending": "To be completed",
+  "marquee": "Technologies I work with",
+  "palette": {
+    "open": "Open command palette",
+    "placeholder": "Type a command or section…",
+    "empty": "No results",
+    "hint": "↑↓ navigate · ↵ run · esc close",
+    "title": "Command palette",
+    "groups": {
+      "go": "Go to",
+      "actions": "Actions",
+      "links": "Links"
+    },
+    "actions": {
+      "theme": "Toggle light/dark theme",
+      "lang": "Cambiar idioma a Español",
+      "hacker": "Hacker mode",
+      "copyEmail": "Copy email",
+      "cv": "Download CV",
+      "github": "Open GitHub",
+      "linkedin": "Open LinkedIn"
+    }
+  },
+  "toast": {
+    "copied": "Email copied",
+    "hacker": "Hacker mode on",
+    "hackerOff": "Hacker mode off"
+  }
 }

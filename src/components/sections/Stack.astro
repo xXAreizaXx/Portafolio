@@ -12,32 +12,40 @@ const t = getDictionary(locale);
 const emphasised = new Set(['strength', 'advanced']);
 ---
 
-<Section id="stack" title={t.sections.stack} intro={t.sections.stackIntro}>
-  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+<Section id="stack" n={2} title={t.sections.stack} intro={t.sections.stackIntro}>
+  <ul class="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3" role="list">
     {groups.map((group, i) => (
-      <div
-        class="reveal border-line bg-surface rounded-2xl border p-6"
-        style={`--reveal-delay:${(i % 3) * 60}ms`}
-      >
-        <h3 class="text-lg">{t.stack[group.id]}</h3>
-        <ul class="mt-4 space-y-2">
-          {group.items.map((item) => (
-            <li class="flex items-baseline justify-between gap-4 text-sm">
-              <span>{String(pick(item.name, locale))}</span>
-              {item.level && (
-                <span
-                  class:list={[
-                    'shrink-0 text-xs',
-                    emphasised.has(item.level) ? 'text-accent font-semibold' : 'text-muted',
-                  ]}
-                >
-                  {t.levels[item.level]}
-                </span>
-              )}
-            </li>
-          ))}
-        </ul>
-      </div>
+      <li class="reveal" style={`--reveal-delay:${(i % 3) * 70}ms`}>
+        <article
+          data-tilt
+          class="spot border-line bg-surface h-full rounded-2xl border p-5 sm:p-6"
+          aria-labelledby={`stack-${group.id}`}
+        >
+          <h3 id={`stack-${group.id}`} class="mono text-base">
+            <span class="text-violet" aria-hidden="true">
+              const{' '}
+            </span>
+            {t.stack[group.id]}
+          </h3>
+          <ul class="mt-4 space-y-2" role="list">
+            {group.items.map((item) => (
+              <li class="flex items-baseline justify-between gap-4 text-sm">
+                <span>{String(pick(item.name, locale))}</span>
+                {item.level && (
+                  <span
+                    class:list={[
+                      'mono shrink-0 text-xs',
+                      emphasised.has(item.level) ? 'text-accent font-semibold' : 'text-muted',
+                    ]}
+                  >
+                    {t.levels[item.level]}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </article>
+      </li>
     ))}
-  </div>
+  </ul>
 </Section>

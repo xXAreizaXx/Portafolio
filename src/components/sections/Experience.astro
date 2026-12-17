@@ -10,48 +10,59 @@ interface Props {
 }
 const { locale, entries } = Astro.props;
 const t = getDictionary(locale);
+const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 ---
 
-<Section id="experience" title={t.sections.experience} intro={t.sections.experienceIntro}>
-  <ol class="border-line relative ml-2 space-y-12 border-l">
+<Section id="experience" n={3} title={t.sections.experience} intro={t.sections.experienceIntro}>
+  <ol class="border-line relative ml-2 space-y-10 border-l sm:ml-3 sm:space-y-12">
     {entries.map(({ data }) => (
-      <li class="reveal relative pl-8">
+      <li class="reveal relative pl-6 sm:pl-10">
         <span
-          class="bg-accent ring-bg absolute top-2 -left-[5px] h-2.5 w-2.5 rounded-full ring-4"
+          class="bg-accent ring-bg absolute top-2 -left-[6px] h-3 w-3 rounded-full ring-4"
           aria-hidden="true"
         />
-        <p class="text-muted text-sm">
-          {String(pick(data.start, locale))} —{' '}
-          {data.end ? String(pick(data.end, locale)) : t.experience.present}
-        </p>
-        <h3 class="mt-1 text-xl tracking-tight">
-          {String(pick(data.role, locale))} · <span class="text-accent">{data.company}</span>
-        </h3>
-        <p class="text-muted mt-2">{String(pick(data.summary, locale))}</p>
-        <ul class="mt-4 list-disc space-y-2 pl-5 marker:text-[var(--accent)]">
-          {data.bullets.map((b) => (
-            <li>{String(pick(b, locale))}</li>
-          ))}
-        </ul>
-        {data.projects.length > 0 && (
-          <div class="mt-4">
-            <p class="text-muted text-xs tracking-wide uppercase">{t.experience.projects}</p>
-            <ul class="mt-2 flex flex-wrap gap-2">
-              {data.projects.map((p) => (
-                <li>
-                  <Tag label={p} locale={locale} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-        {data.stack.length > 0 && (
-          <ul class="mt-4 flex flex-wrap gap-x-3 gap-y-1">
-            {data.stack.map((s) => (
-              <li class="text-muted text-xs">{s}</li>
+        <article aria-labelledby={`exp-${slug(data.company)}`}>
+          <header>
+            <p class="mono text-muted text-xs sm:text-sm">
+              <time datetime={data.startDate}>{String(pick(data.start, locale))}</time> —{' '}
+              {data.endDate && data.end ? (
+                <time datetime={data.endDate}>{String(pick(data.end, locale))}</time>
+              ) : (
+                <span>{t.experience.present}</span>
+              )}
+            </p>
+            <h3 id={`exp-${slug(data.company)}`} class="mt-1 text-lg tracking-tight sm:text-xl">
+              {String(pick(data.role, locale))} · <span class="text-accent">{data.company}</span>
+            </h3>
+          </header>
+          <p class="text-muted mt-2">{String(pick(data.summary, locale))}</p>
+          <ul class="mt-4 list-disc space-y-2 pl-5 marker:text-[var(--accent)]">
+            {data.bullets.map((b) => (
+              <li>{String(pick(b, locale))}</li>
             ))}
           </ul>
-        )}
+          {data.projects.length > 0 && (
+            <div class="mt-4">
+              <h4 class="mono text-muted text-xs tracking-wide uppercase">
+                {t.experience.projects}
+              </h4>
+              <ul class="mt-2 flex flex-wrap gap-2" role="list">
+                {data.projects.map((p) => (
+                  <li>
+                    <Tag label={p} locale={locale} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {data.stack.length > 0 && (
+            <ul class="mono text-muted mt-4 flex flex-wrap gap-x-3 gap-y-1 text-xs" role="list">
+              {data.stack.map((s) => (
+                <li>{s}</li>
+              ))}
+            </ul>
+          )}
+        </article>
       </li>
     ))}
   </ol>

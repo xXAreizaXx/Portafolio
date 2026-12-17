@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { getDictionary, pick, type Locale } from '../../i18n/utils';
+import Counter from './Counter.astro';
 import PendingText from './PendingText.astro';
 import ProjectIcon from './ProjectIcon.astro';
 import Tag from './Tag.astro';
@@ -10,11 +11,11 @@ interface Props {
   locale: Locale;
   /** `featured`: tarjeta completa. `compact`: ícono + descripción. */
   variant?: 'featured' | 'compact';
-  delay?: number;
 }
-const { project, locale, variant = 'featured', delay = 0 } = Astro.props;
+const { project, locale, variant = 'featured' } = Astro.props;
 const t = getDictionary(locale);
 const featured = variant === 'featured';
+const titleId = `project-${project.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 const meta = [
   project.kind === 'personal' ? t.project.personal : project.company,
   project.period ? String(pick(project.period, locale)) : undefined,
@@ -24,17 +25,23 @@ const meta = [
 <article
   data-project-card
   data-variant={variant}
+  data-tilt
+  aria-labelledby={titleId}
   class:list={[
-    'reveal border-line bg-surface hover:border-accent flex h-full flex-col rounded-2xl border transition duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transform-none',
-    featured ? 'p-6' : 'p-5',
+    'spot border-line bg-surface flex h-full flex-col rounded-2xl border',
+    featured ? 'p-5 sm:p-6' : 'p-4 sm:p-5',
   ]}
-  style={`--reveal-delay:${delay}ms`}
 >
   <header class="flex items-start gap-4">
     <ProjectIcon name={project.icon} size={featured ? 'lg' : 'md'} />
     <div class="min-w-0">
-      <h3 class:list={['tracking-tight', featured ? 'text-xl' : 'text-base']}>{project.name}</h3>
-      {meta.length > 0 && <p class="text-muted text-xs">{meta.join(' · ')}</p>}
+      <h3
+        id={titleId}
+        class:list={['tracking-tight', featured ? 'text-lg sm:text-xl' : 'text-base']}
+      >
+        {project.name}
+      </h3>
+      {meta.length > 0 && <p class="mono text-muted text-xs">{meta.join(' · ')}</p>}
     </div>
   </header>
   <p class:list={['mt-4', featured ? '' : 'text-muted text-sm']}>
@@ -43,9 +50,11 @@ const meta = [
   {featured && project.metrics.length > 0 && (
     <dl class="mt-5 grid grid-cols-2 gap-4">
       {project.metrics.map((m) => (
-        <div>
-          <dd class="text-accent text-2xl tracking-tight">{m.value}</dd>
+        <div class="flex flex-col-reverse">
           <dt class="text-muted text-xs">{String(pick(m.label, locale))}</dt>
+          <dd class="mono text-amber text-2xl">
+            <Counter value={m.value} prefix={m.prefix} suffix={m.suffix} locale={locale} />
+          </dd>
         </div>
       ))}
     </dl>
@@ -64,7 +73,7 @@ const meta = [
     </ul>
   )}
   {project.stack.length > 0 && (
-    <ul class="mt-auto flex flex-wrap gap-2 pt-5" aria-label={t.project.stack}>
+    <ul class="mt-auto flex flex-wrap gap-2 pt-5" aria-label={t.project.stack} role="list">
       {project.stack.map((tech) => (
         <li>
           <Tag label={tech} locale={locale} />
@@ -75,12 +84,12 @@ const meta = [
   {(project.repo || project.demo) && (
     <p class="flex gap-4 pt-4 text-sm font-semibold">
       {project.repo && (
-        <a href={project.repo} rel="noopener noreferrer" target="_blank" class="text-accent">
+        <a href={project.repo} rel="noopener noreferrer" target="_blank" class="text-link">
           {t.project.repo} ↗
         </a>
       )}
       {project.demo && (
-        <a href={project.demo} rel="noopener noreferrer" target="_blank" class="text-accent">
+        <a href={project.demo} rel="noopener noreferrer" target="_blank" class="text-link">
           {t.project.demo} ↗
         </a>
       )}
