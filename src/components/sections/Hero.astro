@@ -7,10 +7,11 @@ interface Props {
   headline: string;
   valueProp: string;
   location: string;
+  stats: { value: string; label: string }[];
   showCv: boolean;
   cvHref: string;
 }
-const { locale, name, headline, valueProp, location, showCv, cvHref } = Astro.props;
+const { locale, name, headline, valueProp, location, stats, showCv, cvHref } = Astro.props;
 const t = getDictionary(locale);
 ---
 
@@ -48,14 +49,22 @@ const t = getDictionary(locale);
     {showCv && (
       <a
         href={cvHref}
-        download
+        download={`CV-Jorge-Areiza-${locale.toUpperCase()}.pdf`}
         class="border-line hover:border-accent rounded-full border px-6 py-3 text-sm font-semibold no-underline transition-colors"
       >
         {t.hero.downloadCv}
       </a>
     )}
   </div>
-  <p class="reveal text-muted mt-6 text-sm" style="--reveal-delay:260ms">
+  <dl class="reveal mt-12 grid max-w-2xl grid-cols-3 gap-6" style="--reveal-delay:260ms">
+    {stats.map((stat) => (
+      <div class="border-line flex flex-col-reverse border-l pl-4">
+        <dt class="text-muted text-xs sm:text-sm">{stat.label}</dt>
+        <dd class="text-2xl tracking-tight sm:text-3xl">{stat.value}</dd>
+      </div>
+    ))}
+  </dl>
+  <p class="reveal text-muted mt-8 text-sm" style="--reveal-delay:300ms">
     {t.hero.markets}
   </p>
 </section>

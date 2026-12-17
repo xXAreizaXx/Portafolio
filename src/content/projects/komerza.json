@@ -1,0 +1,14 @@
+{
+  "order": 10,
+  "featured": false,
+  "icon": "hand-coins",
+  "name": "Komerza",
+  "kind": "client",
+  "description": {
+    "es": "App móvil de recaudo entre negocios y clientes para el canal T&T.",
+    "en": "Mobile collections app between businesses and customers for the T&T channel."
+  },
+  "highlights": [],
+  "metrics": [],
+  "stack": []
+}

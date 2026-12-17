@@ -1,0 +1,47 @@
+{
+  "order": 2,
+  "featured": true,
+  "icon": "blocks",
+  "name": "Polar",
+  "kind": "client",
+  "company": "Attendo",
+  "period": {
+    "es": "Mar 2025 – Dic 2025",
+    "en": "Mar 2025 – Dec 2025"
+  },
+  "description": {
+    "es": "Plataforma low-code empresarial para construir consultas y pantallas dinámicas sin escribir código.",
+    "en": "Enterprise low-code platform to build queries and dynamic screens without writing code."
+  },
+  "role": {
+    "es": "Desarrollador Senior Frontend",
+    "en": "Senior Frontend Developer"
+  },
+  "highlights": [
+    {
+      "es": "Constructor visual de queries con 4 tipos de JOIN y filtros anidados AND/OR.",
+      "en": "Visual query builder with 4 JOIN types and nested AND/OR filters."
+    },
+    {
+      "es": "Sistema de permisos CRUD+IA por grupos sobre más de 5 entidades de negocio.",
+      "en": "Group-based CRUD+AI permission system across 5+ business entities."
+    }
+  ],
+  "metrics": [
+    {
+      "value": "8",
+      "label": {
+        "es": "tipos de datos SQL",
+        "en": "SQL data types"
+      }
+    },
+    {
+      "value": "12",
+      "label": {
+        "es": "operadores de filtro",
+        "en": "filter operators"
+      }
+    }
+  ],
+  "stack": ["TypeScript", "React", "Next.js 14", "Tailwind CSS", "HeroUI", "Zustand", "i18n"]
+}

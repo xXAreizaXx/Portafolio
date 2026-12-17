@@ -1,0 +1,19 @@
+{
+  "order": 18,
+  "featured": false,
+  "icon": "rocket",
+  "name": "WA10X",
+  "kind": "client",
+  "company": "Get 10X Co",
+  "period": {
+    "es": "Mar 2022 – Dic 2022",
+    "en": "Mar 2022 – Dec 2022"
+  },
+  "description": {
+    "es": "CMS y app móvil de una startup: mejoré el software en un 100% con nueva interfaz en Next.js y app en React Native.",
+    "en": "Startup CMS and mobile app: I improved the software by 100% with a new Next.js interface and a React Native app."
+  },
+  "highlights": [],
+  "metrics": [],
+  "stack": ["React", "Next.js", "JavaScript", "Express", "MUI", "React Native"]
+}

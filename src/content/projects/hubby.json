@@ -1,0 +1,43 @@
+{
+  "order": 3,
+  "featured": true,
+  "icon": "chef-hat",
+  "name": "Hubby",
+  "kind": "client",
+  "company": "Imaginamos",
+  "period": {
+    "es": "Feb 2024 – Jun 2025",
+    "en": "Feb 2024 – Jun 2025"
+  },
+  "description": {
+    "es": "PWA multirol (administrador, cliente y mensajero) para una red de cocinas fantasma en más de 12 ciudades.",
+    "en": "Multi-role PWA (admin, customer and courier) for a ghost-kitchen network across 12+ cities."
+  },
+  "role": {
+    "es": "Líder de Desarrollo Frontend",
+    "en": "Frontend Development Lead"
+  },
+  "highlights": [
+    {
+      "es": "Flujos diferenciados por rol: menú, logística de entrega y seguimiento de transacciones.",
+      "en": "Role-specific flows: menu control, delivery logistics and transaction tracking."
+    }
+  ],
+  "metrics": [
+    {
+      "value": "5.000+",
+      "label": {
+        "es": "pedidos al mes",
+        "en": "orders per month"
+      }
+    },
+    {
+      "value": "98%+",
+      "label": {
+        "es": "disponibilidad",
+        "en": "uptime"
+      }
+    }
+  ],
+  "stack": ["TypeScript", "React", "React Native", "Expo", "MUI", "Next.js"]
+}

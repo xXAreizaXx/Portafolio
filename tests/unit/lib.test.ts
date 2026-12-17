@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { isPending, splitPending } from '../../src/lib/pending';
-import { cvAvailable } from '../../src/lib/cv';
+import { cvAvailable, cvFileName } from '../../src/lib/cv';
 import { buildPersonJsonLd } from '../../src/lib/jsonld';
 
 describe('pending', () => {
@@ -22,13 +22,18 @@ describe('pending', () => {
   });
 });
 
-describe('cvAvailable', () => {
-  it('depende de que exista public/cv.pdf', () => {
+describe('cv por idioma', () => {
+  it('cvFileName usa el código de idioma', () => {
+    expect(cvFileName('es')).toBe('cv-es.pdf');
+    expect(cvFileName('en')).toBe('cv-en.pdf');
+  });
+  it('cvAvailable depende de que exista el PDF de ese idioma', () => {
     const root = mkdtempSync(join(tmpdir(), 'cv-'));
-    expect(cvAvailable(root)).toBe(false);
+    expect(cvAvailable('es', root)).toBe(false);
     mkdirSync(join(root, 'public'));
-    writeFileSync(join(root, 'public', 'cv.pdf'), '%PDF');
-    expect(cvAvailable(root)).toBe(true);
+    writeFileSync(join(root, 'public', 'cv-es.pdf'), '%PDF');
+    expect(cvAvailable('es', root)).toBe(true);
+    expect(cvAvailable('en', root)).toBe(false);
   });
 });
 

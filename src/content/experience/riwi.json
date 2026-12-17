@@ -2,32 +2,44 @@
   "order": 1,
   "company": "Riwi",
   "role": {
-    "es": "Team Leader de Desarrollo",
-    "en": "Development Team Leader"
+    "es": "Líder de Equipo de Ingeniería de Software",
+    "en": "Software Engineering Team Lead"
   },
-  "location": "Medellín, Colombia",
   "start": {
-    "es": "{{fecha de inicio}}",
-    "en": "{{start date}}"
+    "es": "Jul 2026",
+    "en": "Jul 2026"
   },
   "end": null,
   "summary": {
-    "es": "Lidero equipos de desarrollo y acompaño el crecimiento técnico de coders.",
-    "en": "I lead development teams and support the technical growth of coders."
+    "es": "Programa intensivo de formación en software.",
+    "en": "Intensive software training program."
   },
   "bullets": [
     {
-      "es": "Lideré equipos de desarrollo de {{n.º de personas}} coders, priorizando entregables y desbloqueando al equipo, con {{métrica}}.",
-      "en": "Led development teams of {{no. of people}} coders, prioritising deliverables and unblocking the team, achieving {{metric}}."
+      "es": "Lideré técnicamente equipos de coders, asegurando que cada perfil llegue al mercado listo para aportar desde el primer día en empresas cliente.",
+      "en": "Led technical teams of coders, ensuring each profile reaches the market ready to contribute from day one at client companies."
     },
     {
-      "es": "Definí procesos de trabajo y revisión de código para elevar la calidad de las entregas: {{métrica}}.",
-      "en": "Defined working and code-review processes to raise delivery quality: {{metric}}."
+      "es": "Implementé revisiones de código y estándares (SOLID, arquitectura por capas, testing), reduciendo el retrabajo en un 60%.",
+      "en": "Implemented code reviews and standards (SOLID, layered architecture, testing), reducing rework by 60%."
     },
     {
-      "es": "Evalué el desempeño técnico de coders y los acompañé con mentoría, logrando {{métrica}}.",
-      "en": "Evaluated coders' technical performance and mentored them, achieving {{metric}}."
+      "es": "Coordiné más de 10 proyectos integradores de extremo a extremo, desde los requerimientos hasta el despliegue, y redacté recomendaciones profesionales que respaldaron contrataciones en empresas aliadas.",
+      "en": "Coordinated 10+ end-to-end capstone projects, from requirements to deployment, and wrote professional recommendations that supported hires at partner companies."
     }
   ],
-  "stack": ["React", "Next.js", "TypeScript"]
+  "projects": [],
+  "stack": [
+    "React",
+    "React Native",
+    "Expo",
+    "Next.js",
+    "Node.js",
+    "NestJS",
+    "Python",
+    "SQL",
+    "NoSQL",
+    "AWS",
+    "Azure"
+  ]
 }

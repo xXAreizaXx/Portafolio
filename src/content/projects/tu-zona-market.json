@@ -1,0 +1,47 @@
+{
+  "order": 1,
+  "featured": true,
+  "icon": "shopping-cart",
+  "name": "Tu Zona Market",
+  "kind": "client",
+  "company": "Imaginamos",
+  "period": {
+    "es": "Jul 2024 – Feb 2026",
+    "en": "Jul 2024 – Feb 2026"
+  },
+  "description": {
+    "es": "Plataforma de e-commerce completa para Venezuela: catálogo, carrito, checkout, monedero digital y gestión de pedidos.",
+    "en": "Full e-commerce platform for Venezuela: product catalog, cart, checkout, digital wallet and order management."
+  },
+  "role": {
+    "es": "Líder de Desarrollo Frontend",
+    "en": "Frontend Development Lead"
+  },
+  "highlights": [
+    {
+      "es": "Arquitectura escalable que soportó picos de 10.000 usuarios concurrentes.",
+      "en": "Scalable architecture supporting peaks of 10,000 concurrent users."
+    },
+    {
+      "es": "Menos abandono del carrito gracias a mejoras de UX/UI.",
+      "en": "Lower cart abandonment through UX/UI improvements."
+    }
+  ],
+  "metrics": [
+    {
+      "value": "10.000",
+      "label": {
+        "es": "usuarios concurrentes (pico)",
+        "en": "concurrent users (peak)"
+      }
+    },
+    {
+      "value": "−20%",
+      "label": {
+        "es": "abandono del carrito",
+        "en": "cart abandonment"
+      }
+    }
+  ],
+  "stack": ["TypeScript", "React", "Next.js", "HeroUI", "Tailwind CSS"]
+}

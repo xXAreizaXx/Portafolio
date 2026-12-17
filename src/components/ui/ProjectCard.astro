@@ -2,51 +2,78 @@
 import type { CollectionEntry } from 'astro:content';
 import { getDictionary, pick, type Locale } from '../../i18n/utils';
 import PendingText from './PendingText.astro';
+import ProjectIcon from './ProjectIcon.astro';
 import Tag from './Tag.astro';
 
 interface Props {
   project: CollectionEntry<'projects'>['data'];
   locale: Locale;
+  /** `featured`: tarjeta completa. `compact`: ícono + descripción. */
+  variant?: 'featured' | 'compact';
   delay?: number;
 }
-const { project, locale, delay = 0 } = Astro.props;
+const { project, locale, variant = 'featured', delay = 0 } = Astro.props;
 const t = getDictionary(locale);
-const fields = [
-  ['problem', project.problem],
-  ['solution', project.solution],
-  ['role', project.role],
-  ['result', project.result],
-] as const;
+const featured = variant === 'featured';
+const meta = [
+  project.kind === 'personal' ? t.project.personal : project.company,
+  project.period ? String(pick(project.period, locale)) : undefined,
+].filter(Boolean);
 ---
 
 <article
   data-project-card
-  class="reveal border-line bg-surface hover:border-accent group flex h-full flex-col rounded-2xl border p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transform-none"
+  data-variant={variant}
+  class:list={[
+    'reveal border-line bg-surface hover:border-accent flex h-full flex-col rounded-2xl border transition duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transform-none',
+    featured ? 'p-6' : 'p-5',
+  ]}
   style={`--reveal-delay:${delay}ms`}
 >
-  <h3 class="text-xl tracking-tight">{project.name}</h3>
-  <p class="text-accent mt-1 text-sm">
-    <PendingText text={String(pick(project.tagline, locale))} locale={locale} />
+  <header class="flex items-start gap-4">
+    <ProjectIcon name={project.icon} size={featured ? 'lg' : 'md'} />
+    <div class="min-w-0">
+      <h3 class:list={['tracking-tight', featured ? 'text-xl' : 'text-base']}>{project.name}</h3>
+      {meta.length > 0 && <p class="text-muted text-xs">{meta.join(' · ')}</p>}
+    </div>
+  </header>
+  <p class:list={['mt-4', featured ? '' : 'text-muted text-sm']}>
+    <PendingText text={String(pick(project.description, locale))} locale={locale} />
   </p>
-  <dl class="mt-5 space-y-3 text-sm">
-    {fields.map(([key, value]) => (
-      <div>
-        <dt class="text-muted text-xs tracking-wide uppercase">{t.project[key]}</dt>
-        <dd>
-          <PendingText text={String(pick(value, locale))} locale={locale} />
-        </dd>
-      </div>
-    ))}
-  </dl>
-  <ul class="mt-5 flex flex-wrap gap-2" aria-label={t.project.stack}>
-    {project.stack.map((tech) => (
-      <li>
-        <Tag label={tech} locale={locale} />
-      </li>
-    ))}
-  </ul>
+  {featured && project.metrics.length > 0 && (
+    <dl class="mt-5 grid grid-cols-2 gap-4">
+      {project.metrics.map((m) => (
+        <div>
+          <dd class="text-accent text-2xl tracking-tight">{m.value}</dd>
+          <dt class="text-muted text-xs">{String(pick(m.label, locale))}</dt>
+        </div>
+      ))}
+    </dl>
+  )}
+  {featured && project.role && (
+    <p class="mt-5 text-sm">
+      <span class="text-muted">{t.project.role}: </span>
+      {String(pick(project.role, locale))}
+    </p>
+  )}
+  {featured && project.highlights.length > 0 && (
+    <ul class="text-muted mt-3 list-disc space-y-1 pl-5 text-sm marker:text-[var(--accent)]">
+      {project.highlights.map((h) => (
+        <li>{String(pick(h, locale))}</li>
+      ))}
+    </ul>
+  )}
+  {project.stack.length > 0 && (
+    <ul class="mt-auto flex flex-wrap gap-2 pt-5" aria-label={t.project.stack}>
+      {project.stack.map((tech) => (
+        <li>
+          <Tag label={tech} locale={locale} />
+        </li>
+      ))}
+    </ul>
+  )}
   {(project.repo || project.demo) && (
-    <p class="mt-auto flex gap-4 pt-6 text-sm font-semibold">
+    <p class="flex gap-4 pt-4 text-sm font-semibold">
       {project.repo && (
         <a href={project.repo} rel="noopener noreferrer" target="_blank" class="text-accent">
           {t.project.repo} ↗

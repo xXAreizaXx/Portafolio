@@ -1,0 +1,15 @@
+{
+  "order": 11,
+  "featured": false,
+  "icon": "warehouse",
+  "name": "Zeler",
+  "kind": "client",
+  "company": "Smart Digital",
+  "description": {
+    "es": "Plataforma B2B de e-commerce con logística y almacén virtual.",
+    "en": "B2B e-commerce platform with logistics and a virtual warehouse."
+  },
+  "highlights": [],
+  "metrics": [],
+  "stack": []
+}

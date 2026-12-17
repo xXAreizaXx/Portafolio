@@ -26,3 +26,13 @@ describe('contenido', () => {
     }
   });
 });
+
+describe('proyectos', () => {
+  it('todos tienen ícono válido y descripción', async () => {
+    const { projectIcons } = await import('../../src/lib/icons');
+    for (const { f, data } of loadAll('src/content/projects')) {
+      expect(Object.keys(projectIcons), `${f}: icon`).toContain(data.icon);
+      expect(data.description.es.length, `${f}: description`).toBeGreaterThan(10);
+    }
+  });
+});

@@ -10,6 +10,8 @@ describe('smoke test del build', () => {
       'index.html',
       'en/index.html',
       'robots.txt',
+      'cv-es.pdf',
+      'cv-en.pdf',
       'sitemap-index.xml',
       'favicon.svg',
       'og-image.png',
@@ -46,5 +48,7 @@ describe('smoke test del build', () => {
       expect(html, `#${id}`).toContain(`id="${id}"`);
     }
     expect(html.match(/<h1[ >]/g)).toHaveLength(1);
+    expect(html).toContain(`cv-${lang}.pdf`);
+    expect(html).not.toContain('{{');
   });
 });

@@ -1,0 +1,19 @@
+{
+  "order": 14,
+  "featured": false,
+  "icon": "audio-lines",
+  "name": "Flou",
+  "kind": "client",
+  "company": "Seed Academy",
+  "period": {
+    "es": "Mar 2024 – Presente",
+    "en": "Mar 2024 – Present"
+  },
+  "description": {
+    "es": "CMS para la gestión de contratos en la industria musical, que mejoro y mantengo.",
+    "en": "CMS for contract management in the music industry, which I improve and maintain."
+  },
+  "highlights": [],
+  "metrics": [],
+  "stack": ["TypeScript", "React", "Next.js", "Tailwind CSS"]
+}

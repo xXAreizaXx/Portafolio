@@ -1,7 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Section from '../ui/Section.astro';
-import PendingText from '../ui/PendingText.astro';
 import Tag from '../ui/Tag.astro';
 import { getDictionary, pick, type Locale } from '../../i18n/utils';
 
@@ -13,7 +12,7 @@ const { locale, entries } = Astro.props;
 const t = getDictionary(locale);
 ---
 
-<Section id="experience" title={t.sections.experience}>
+<Section id="experience" title={t.sections.experience} intro={t.sections.experienceIntro}>
   <ol class="border-line relative ml-2 space-y-12 border-l">
     {entries.map(({ data }) => (
       <li class="reveal relative pl-8">
@@ -22,38 +21,34 @@ const t = getDictionary(locale);
           aria-hidden="true"
         />
         <p class="text-muted text-sm">
-          <PendingText text={String(pick(data.start, locale))} locale={locale} /> —{' '}
-          {data.end ? (
-            <PendingText text={String(pick(data.end, locale))} locale={locale} />
-          ) : (
-            t.experience.present
-          )}{' '}
-          · {data.location}
+          {String(pick(data.start, locale))} —{' '}
+          {data.end ? String(pick(data.end, locale)) : t.experience.present}
         </p>
         <h3 class="mt-1 text-xl tracking-tight">
-          {String(pick(data.role, locale))} ·{' '}
-          {data.url ? (
-            <a href={data.url} rel="noopener noreferrer" target="_blank" class="text-accent">
-              {data.company}
-            </a>
-          ) : (
-            <span class="text-accent">{data.company}</span>
-          )}
+          {String(pick(data.role, locale))} · <span class="text-accent">{data.company}</span>
         </h3>
         <p class="text-muted mt-2">{String(pick(data.summary, locale))}</p>
         <ul class="mt-4 list-disc space-y-2 pl-5 marker:text-[var(--accent)]">
           {data.bullets.map((b) => (
-            <li>
-              <PendingText text={String(pick(b, locale))} locale={locale} />
-            </li>
+            <li>{String(pick(b, locale))}</li>
           ))}
         </ul>
+        {data.projects.length > 0 && (
+          <div class="mt-4">
+            <p class="text-muted text-xs tracking-wide uppercase">{t.experience.projects}</p>
+            <ul class="mt-2 flex flex-wrap gap-2">
+              {data.projects.map((p) => (
+                <li>
+                  <Tag label={p} locale={locale} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         {data.stack.length > 0 && (
-          <ul class="mt-4 flex flex-wrap gap-2">
+          <ul class="mt-4 flex flex-wrap gap-x-3 gap-y-1">
             {data.stack.map((s) => (
-              <li>
-                <Tag label={s} locale={locale} />
-              </li>
+              <li class="text-muted text-xs">{s}</li>
             ))}
           </ul>
         )}

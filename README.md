@@ -32,7 +32,7 @@ Husky ejecuta `lint-staged` en cada commit y `commitlint` valida [Conventional C
 
 ```
 .github/workflows/deploy.yml   CI/CD: lint → tipos → test → build → smoke → deploy
-public/                        favicon.svg, og-image.png (y cv.pdf, que añades tú)
+public/                        favicon.svg, og-image.png, cv-es.pdf, cv-en.pdf
 src/components/{ui,sections}   Componentes Astro
 src/content/                   Contenido editable (experience/, projects/, profile/)
 src/content.config.ts          Esquemas Zod de las colecciones
@@ -54,11 +54,21 @@ Todo el texto vive en `src/content/` y `src/i18n/`; no hace falta tocar componen
 
 ### Marcadores `{{...}}`
 
-Lo que falta por completar está marcado como `{{...}}` y se ve resaltado en la página. Busca los pendientes con `npm run check:placeholders` y reemplázalos antes de publicar (`-- --strict` para exigirlo).
+Si dejas algo por completar, escríbelo como `{{...}}`: se ve resaltado en la página y el smoke test falla si llega a producción. Busca los pendientes con `npm run check:placeholders` y reemplázalos antes de publicar (`-- --strict` para exigirlo).
 
-### CV
+### Proyectos (íconos y descripción, sin URLs ni imágenes)
 
-Copia tu PDF a `public/cv.pdf`. Los botones "Descargar CV" aparecen solos cuando el archivo existe, así nunca hay un enlace roto.
+Cada proyecto de `src/content/projects/*.json` lleva un `icon` (nombre de la lista en `src/lib/icons.ts`, basada en [Lucide](https://lucide.dev)) y una `description` bilingüe. `featured: true` muestra la tarjeta completa (rol, métricas, aportes); el resto aparece en "Más proyectos". `repo` y `demo` son opcionales: si algún día los tienes, añádelos y aparecerán los enlaces. Para un ícono nuevo, impórtalo en `src/lib/icons.ts`.
+
+### CV por idioma
+
+`public/cv-es.pdf` y `public/cv-en.pdf`. Cada versión del sitio enlaza el CV de su idioma, y el botón solo aparece si el archivo existe (nunca hay un enlace roto). Ojo: los PDF incluyen tu teléfono y correo.
+
+### Añadir otro idioma
+
+1. Crea `src/i18n/<código>.json` copiando `es.json` y agrega el código en `src/i18n/utils.ts`, `astro.config.mjs` (`i18n.locales`) y una página `src/pages/<código>/index.astro`.
+2. Agrega la clave del idioma a cada texto `{ "es", "en" }` en `src/content/` (y amplía `bilingual` en `src/content.config.ts`; el build falla si falta alguna traducción).
+3. Copia el CV a `public/cv-<código>.pdf`.
 
 ## Despliegue en GitHub Pages
 
@@ -70,8 +80,7 @@ Copia tu PDF a `public/cv.pdf`. Los botones "Descargar CV" aparecen solos cuando
 ## Checklist antes de publicar
 
 - [ ] `npm run check:placeholders -- --strict` sin pendientes
-- [ ] `public/cv.pdf` añadido
-- [ ] Enlaces de LinkedIn, correo y repos/demos de proyectos completos
+- [ ] `public/cv-es.pdf` y `public/cv-en.pdf` actualizados
 - [ ] Métricas reales en experiencia y proyectos (sin inventar cifras)
 - [ ] `npm run verify` en verde
 - [ ] Lighthouse ≥ 95 en las 4 categorías (`npm run preview` y auditar en Chrome)

@@ -1,0 +1,15 @@
+{
+  "order": 13,
+  "featured": false,
+  "icon": "truck",
+  "name": "Shippers",
+  "kind": "client",
+  "company": "Smart Digital",
+  "description": {
+    "es": "Plataforma de gestión de envíos con billetera integrada y múltiples transportistas.",
+    "en": "Shipment-management platform with an integrated wallet and multiple carriers."
+  },
+  "highlights": [],
+  "metrics": [],
+  "stack": []
+}

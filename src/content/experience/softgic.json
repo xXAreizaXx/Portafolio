@@ -1,0 +1,47 @@
+{
+  "order": 5,
+  "company": "Softgic",
+  "role": {
+    "es": "Líder de Desarrollo Frontend",
+    "en": "Frontend Development Lead"
+  },
+  "start": {
+    "es": "Mar 2023",
+    "en": "Mar 2023"
+  },
+  "end": {
+    "es": "Mar 2024",
+    "en": "Mar 2024"
+  },
+  "summary": {
+    "es": "Aplicaciones web y móviles para medios, telecomunicaciones y logística.",
+    "en": "Web and mobile applications for media, telecom and logistics."
+  },
+  "bullets": [
+    {
+      "es": "Desarrollé desde cero una aplicación con CMS para gestionar sedes, planes y secciones de un medio de prensa (LoyaltyWall).",
+      "en": "Built from scratch an application with a CMS to manage locations, plans and sections for a news outlet (LoyaltyWall)."
+    },
+    {
+      "es": "Desarrollé una app móvil con React Native: construí el módulo de tarjetas rascables al 100% y refactoricé el sistema heredado (Claro Pay).",
+      "en": "Developed a React Native mobile app: built the scratch-card module to 100% and refactored the legacy system (Claro Pay)."
+    },
+    {
+      "es": "Creé el módulo de categorías de la aplicación web de logística interna (VTEX).",
+      "en": "Created the category module for the internal logistics web application (VTEX)."
+    }
+  ],
+  "projects": ["LoyaltyWall", "Claro Pay", "VTEX logística"],
+  "stack": [
+    "TypeScript",
+    "React",
+    "React Native",
+    "Expo",
+    "Next.js",
+    "Node.js",
+    "MUI",
+    "GraphQL",
+    "Apollo",
+    "AWS Amplify"
+  ]
+}

@@ -13,10 +13,14 @@ const t = getDictionary(locale);
 ---
 
 <Section id="leadership" title={t.sections.leadership}>
-  <div class="grid gap-6 md:grid-cols-3">
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
     {items.map((item, i) => (
-      <div class="reveal" style={`--reveal-delay:${i * 80}ms`}>
-        <h3 class="text-lg tracking-tight">{String(pick(item.title, locale))}</h3>
+      <div
+        class="reveal border-line bg-surface rounded-2xl border p-6"
+        style={`--reveal-delay:${(i % 3) * 80}ms`}
+      >
+        {item.metric && <p class="text-accent text-3xl tracking-tight">{item.metric}</p>}
+        <h3 class="mt-1 text-lg tracking-tight">{String(pick(item.title, locale))}</h3>
         <p class="text-muted mt-2 text-sm">
           <PendingText text={String(pick(item.description, locale))} locale={locale} />
         </p>

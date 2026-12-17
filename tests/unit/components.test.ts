@@ -4,24 +4,39 @@ import ProjectCard from '../../src/components/ui/ProjectCard.astro';
 
 const project = {
   order: 1,
+  featured: true,
+  icon: 'rocket' as const,
   name: 'Demo',
-  tagline: { es: 'Una demo', en: 'A demo' },
-  problem: { es: 'Problema {{x}}', en: 'Problem {{x}}' },
-  solution: { es: 'Solución', en: 'Solution' },
-  role: { es: 'Mi rol', en: 'My role' },
-  result: { es: 'Resultado', en: 'Result' },
+  kind: 'client' as const,
+  company: 'Acme',
+  period: { es: 'Ene 2024', en: 'Jan 2024' },
+  description: { es: 'Una demo', en: 'A demo' },
+  role: { es: 'Líder', en: 'Lead' },
+  highlights: [{ es: 'Logro uno', en: 'Win one' }],
+  metrics: [{ value: '10.000', label: { es: 'usuarios', en: 'users' } }],
   stack: ['Astro'],
 };
 
 describe('ProjectCard', () => {
-  it('renderiza en el idioma pedido y resalta pendientes', async () => {
+  it('renderiza ícono SVG, descripción y datos en el idioma pedido', async () => {
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(ProjectCard, { props: { project, locale: 'en' } });
+    expect(html).toContain('<svg');
+    expect(html).toContain('A demo');
+    expect(html).toContain('Jan 2024');
+    expect(html).toContain('Win one');
+    expect(html).toContain('10.000');
+    expect(html).not.toContain('Una demo');
+  });
+  it('la variante compacta muestra ícono y descripción sin métricas', async () => {
     const container = await AstroContainer.create();
     const html = await container.renderToString(ProjectCard, {
-      props: { project, locale: 'en' },
+      props: { project, locale: 'es', variant: 'compact' },
     });
-    expect(html).toContain('A demo');
-    expect(html).toContain('Problem');
-    expect(html).toContain('class="pending"');
+    expect(html).toContain('<svg');
+    expect(html).toContain('Una demo');
+    expect(html).not.toContain('10.000');
+    expect(html).not.toContain('Logro uno');
   });
   it('oculta los enlaces ausentes y muestra los presentes', async () => {
     const container = await AstroContainer.create();

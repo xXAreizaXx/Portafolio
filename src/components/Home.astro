@@ -9,7 +9,7 @@ import Projects from './sections/Projects.astro';
 import Leadership from './sections/Leadership.astro';
 import Credentials from './sections/Credentials.astro';
 import Contact from './sections/Contact.astro';
-import { cvAvailable } from '../lib/cv';
+import { cvAvailable, cvFileName } from '../lib/cv';
 import { buildPersonJsonLd } from '../lib/jsonld';
 import { getDictionary, localePath, pick, withBase, type Locale } from '../i18n/utils';
 
@@ -25,13 +25,13 @@ const profile = profileEntry.data;
 const experience = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 
-const showCv = cvAvailable();
-const cvHref = withBase('cv.pdf');
+const showCv = cvAvailable(locale);
+const cvHref = withBase(cvFileName(locale));
 const headline = String(pick(profile.headline, locale));
 const site = Astro.site ?? new URL('http://localhost:4321');
 
 const jsonLd = buildPersonJsonLd({
-  name: profile.name,
+  name: profile.fullName,
   jobTitle: headline,
   description: t.meta.description,
   url: new URL(localePath(locale), site).href,
@@ -50,12 +50,14 @@ const jsonLd = buildPersonJsonLd({
     headline={headline}
     valueProp={String(pick(profile.valueProp, locale))}
     location={profile.location}
+    stats={profile.stats.map((x) => ({ value: x.value, label: String(pick(x.label, locale)) }))}
     showCv={showCv}
     cvHref={cvHref}
   />
   <About
     locale={locale}
     paragraphs={profile.about[locale]}
+    strengths={profile.strengths.map((x) => String(pick(x, locale)))}
     languages={profile.languages.map((l) => ({
       name: String(pick(l.name, locale)),
       level: String(pick(l.level, locale)),

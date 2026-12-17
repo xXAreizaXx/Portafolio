@@ -9,28 +9,31 @@ interface Props {
 }
 const { locale, groups } = Astro.props;
 const t = getDictionary(locale);
+const emphasised = new Set(['strength', 'advanced']);
 ---
 
 <Section id="stack" title={t.sections.stack} intro={t.sections.stackIntro}>
-  <div class="grid gap-6 sm:grid-cols-2">
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
     {groups.map((group, i) => (
       <div
         class="reveal border-line bg-surface rounded-2xl border p-6"
-        style={`--reveal-delay:${i * 60}ms`}
+        style={`--reveal-delay:${(i % 3) * 60}ms`}
       >
         <h3 class="text-lg">{t.stack[group.id]}</h3>
         <ul class="mt-4 space-y-2">
           {group.items.map((item) => (
             <li class="flex items-baseline justify-between gap-4 text-sm">
               <span>{String(pick(item.name, locale))}</span>
-              <span
-                class:list={[
-                  'shrink-0 text-xs',
-                  item.level === 'strength' ? 'text-accent font-semibold' : 'text-muted',
-                ]}
-              >
-                {t.levels[item.level]}
-              </span>
+              {item.level && (
+                <span
+                  class:list={[
+                    'shrink-0 text-xs',
+                    emphasised.has(item.level) ? 'text-accent font-semibold' : 'text-muted',
+                  ]}
+                >
+                  {t.levels[item.level]}
+                </span>
+              )}
             </li>
           ))}
         </ul>
