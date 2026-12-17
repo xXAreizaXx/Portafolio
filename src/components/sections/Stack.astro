@@ -1,0 +1,40 @@
+---
+import Section from '../ui/Section.astro';
+import { getDictionary, pick, type Locale } from '../../i18n/utils';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  locale: Locale;
+  groups: CollectionEntry<'profile'>['data']['stack'];
+}
+const { locale, groups } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<Section id="stack" title={t.sections.stack} intro={t.sections.stackIntro}>
+  <div class="grid gap-6 sm:grid-cols-2">
+    {groups.map((group, i) => (
+      <div
+        class="reveal border-line bg-surface rounded-2xl border p-6"
+        style={`--reveal-delay:${i * 60}ms`}
+      >
+        <h3 class="text-lg">{t.stack[group.id]}</h3>
+        <ul class="mt-4 space-y-2">
+          {group.items.map((item) => (
+            <li class="flex items-baseline justify-between gap-4 text-sm">
+              <span>{String(pick(item.name, locale))}</span>
+              <span
+                class:list={[
+                  'shrink-0 text-xs',
+                  item.level === 'strength' ? 'text-accent font-semibold' : 'text-muted',
+                ]}
+              >
+                {t.levels[item.level]}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</Section>

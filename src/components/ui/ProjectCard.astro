@@ -1,0 +1,62 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getDictionary, pick, type Locale } from '../../i18n/utils';
+import PendingText from './PendingText.astro';
+import Tag from './Tag.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>['data'];
+  locale: Locale;
+  delay?: number;
+}
+const { project, locale, delay = 0 } = Astro.props;
+const t = getDictionary(locale);
+const fields = [
+  ['problem', project.problem],
+  ['solution', project.solution],
+  ['role', project.role],
+  ['result', project.result],
+] as const;
+---
+
+<article
+  data-project-card
+  class="reveal border-line bg-surface hover:border-accent group flex h-full flex-col rounded-2xl border p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transform-none"
+  style={`--reveal-delay:${delay}ms`}
+>
+  <h3 class="text-xl tracking-tight">{project.name}</h3>
+  <p class="text-accent mt-1 text-sm">
+    <PendingText text={String(pick(project.tagline, locale))} locale={locale} />
+  </p>
+  <dl class="mt-5 space-y-3 text-sm">
+    {fields.map(([key, value]) => (
+      <div>
+        <dt class="text-muted text-xs tracking-wide uppercase">{t.project[key]}</dt>
+        <dd>
+          <PendingText text={String(pick(value, locale))} locale={locale} />
+        </dd>
+      </div>
+    ))}
+  </dl>
+  <ul class="mt-5 flex flex-wrap gap-2" aria-label={t.project.stack}>
+    {project.stack.map((tech) => (
+      <li>
+        <Tag label={tech} locale={locale} />
+      </li>
+    ))}
+  </ul>
+  {(project.repo || project.demo) && (
+    <p class="mt-auto flex gap-4 pt-6 text-sm font-semibold">
+      {project.repo && (
+        <a href={project.repo} rel="noopener noreferrer" target="_blank" class="text-accent">
+          {t.project.repo} ↗
+        </a>
+      )}
+      {project.demo && (
+        <a href={project.demo} rel="noopener noreferrer" target="_blank" class="text-accent">
+          {t.project.demo} ↗
+        </a>
+      )}
+    </p>
+  )}
+</article>

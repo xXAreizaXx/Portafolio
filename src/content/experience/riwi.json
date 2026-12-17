@@ -1,0 +1,33 @@
+{
+  "order": 1,
+  "company": "Riwi",
+  "role": {
+    "es": "Team Leader de Desarrollo",
+    "en": "Development Team Leader"
+  },
+  "location": "Medellín, Colombia",
+  "start": {
+    "es": "{{fecha de inicio}}",
+    "en": "{{start date}}"
+  },
+  "end": null,
+  "summary": {
+    "es": "Lidero equipos de desarrollo y acompaño el crecimiento técnico de coders.",
+    "en": "I lead development teams and support the technical growth of coders."
+  },
+  "bullets": [
+    {
+      "es": "Lideré equipos de desarrollo de {{n.º de personas}} coders, priorizando entregables y desbloqueando al equipo, con {{métrica}}.",
+      "en": "Led development teams of {{no. of people}} coders, prioritising deliverables and unblocking the team, achieving {{metric}}."
+    },
+    {
+      "es": "Definí procesos de trabajo y revisión de código para elevar la calidad de las entregas: {{métrica}}.",
+      "en": "Defined working and code-review processes to raise delivery quality: {{metric}}."
+    },
+    {
+      "es": "Evalué el desempeño técnico de coders y los acompañé con mentoría, logrando {{métrica}}.",
+      "en": "Evaluated coders' technical performance and mentored them, achieving {{metric}}."
+    }
+  ],
+  "stack": ["React", "Next.js", "TypeScript"]
+}

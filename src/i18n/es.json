@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "title": "Jorge Areiza — Tech Lead / Frontend Lead",
+    "description": "Tech Lead y Frontend Lead en Medellín, Colombia. React, Next.js, TypeScript, React Native, Clean Architecture e IA aplicada. Disponible para roles remotos en LatAm y Europa."
+  },
+  "nav": {
+    "about": "Sobre mí",
+    "stack": "Stack",
+    "experience": "Experiencia",
+    "projects": "Proyectos",
+    "leadership": "Liderazgo",
+    "credentials": "Formación",
+    "contact": "Contacto",
+    "menu": "Navegación principal",
+    "skip": "Saltar al contenido"
+  },
+  "hero": {
+    "available": "Disponible para remoto",
+    "greeting": "Hola, soy",
+    "viewProjects": "Ver proyectos",
+    "downloadCv": "Descargar CV",
+    "markets": "LatAm · Europa · Español / English"
+  },
+  "sections": {
+    "about": "Sobre mí",
+    "stack": "Stack",
+    "stackIntro": "Mi fortaleza es el frontend; el resto de mi stack crece con proyectos reales.",
+    "experience": "Experiencia",
+    "projects": "Proyectos destacados",
+    "leadership": "Liderazgo y mentoría",
+    "credentials": "Certificaciones y formación",
+    "languages": "Idiomas",
+    "contact": "Contacto",
+    "contactIntro": "¿Tienes un rol de Tech Lead, Frontend Lead o Senior Frontend / Full-Stack remoto? Escríbeme."
+  },
+  "stack": {
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "cloud": "Cloud / DevOps",
+    "ai": "IA aplicada",
+    "leadership": "Liderazgo"
+  },
+  "levels": { "strength": "Fortaleza", "growing": "En crecimiento", "learning": "En curso" },
+  "experience": { "present": "Presente" },
+  "project": {
+    "problem": "Problema",
+    "solution": "Solución",
+    "role": "Mi rol",
+    "result": "Resultado",
+    "stack": "Stack",
+    "repo": "Código",
+    "demo": "Demo"
+  },
+  "credentials": { "inProgress": "En curso", "done": "Completado" },
+  "contact": {
+    "email": "Correo",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "cv": "Descargar CV"
+  },
+  "footer": {
+    "built": "Hecho con Astro y Tailwind CSS.",
+    "rights": "Todos los derechos reservados."
+  },
+  "theme": { "toggle": "Cambiar tema claro/oscuro", "light": "Claro", "dark": "Oscuro" },
+  "lang": { "switch": "Cambiar a inglés", "label": "EN" },
+  "pending": "Pendiente de completar"
+}

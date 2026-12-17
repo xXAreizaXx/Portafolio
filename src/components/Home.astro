@@ -1,0 +1,70 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Hero from './sections/Hero.astro';
+import About from './sections/About.astro';
+import Stack from './sections/Stack.astro';
+import Experience from './sections/Experience.astro';
+import Projects from './sections/Projects.astro';
+import Leadership from './sections/Leadership.astro';
+import Credentials from './sections/Credentials.astro';
+import Contact from './sections/Contact.astro';
+import { cvAvailable } from '../lib/cv';
+import { buildPersonJsonLd } from '../lib/jsonld';
+import { getDictionary, localePath, pick, withBase, type Locale } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+
+const profileEntry = await getEntry('profile', 'profile');
+if (!profileEntry) throw new Error('Falta src/content/profile/profile.json');
+const profile = profileEntry.data;
+const experience = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+const showCv = cvAvailable();
+const cvHref = withBase('cv.pdf');
+const headline = String(pick(profile.headline, locale));
+const site = Astro.site ?? new URL('http://localhost:4321');
+
+const jsonLd = buildPersonJsonLd({
+  name: profile.name,
+  jobTitle: headline,
+  description: t.meta.description,
+  url: new URL(localePath(locale), site).href,
+  location: profile.location,
+  github: profile.links.github,
+  linkedin: profile.links.linkedin,
+  email: profile.links.email,
+  employer: 'Riwi',
+});
+---
+
+<Layout locale={locale} jsonLd={jsonLd}>
+  <Hero
+    locale={locale}
+    name={profile.name}
+    headline={headline}
+    valueProp={String(pick(profile.valueProp, locale))}
+    location={profile.location}
+    showCv={showCv}
+    cvHref={cvHref}
+  />
+  <About
+    locale={locale}
+    paragraphs={profile.about[locale]}
+    languages={profile.languages.map((l) => ({
+      name: String(pick(l.name, locale)),
+      level: String(pick(l.level, locale)),
+    }))}
+  />
+  <Stack locale={locale} groups={profile.stack} />
+  <Experience locale={locale} entries={experience} />
+  <Projects locale={locale} entries={projects} />
+  <Leadership locale={locale} items={profile.leadership} />
+  <Credentials locale={locale} items={profile.credentials} />
+  <Contact locale={locale} links={profile.links} showCv={showCv} cvHref={cvHref} />
+</Layout>

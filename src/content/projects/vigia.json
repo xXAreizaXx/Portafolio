@@ -1,0 +1,19 @@
+{
+  "order": 1,
+  "name": "Vigía",
+  "tagline": {
+    "es": "SaaS HIS con IA para turnos de enfermería",
+    "en": "AI-powered HIS SaaS for nursing shifts"
+  },
+  "problem": {
+    "es": "{{problema que resuelve}}",
+    "en": "{{problem it solves}}"
+  },
+  "solution": {
+    "es": "Plataforma SaaS de sistema de información hospitalario (HIS) que usa IA para gestionar los turnos del personal de enfermería. {{detalle de la solución}}",
+    "en": "A hospital information system (HIS) SaaS that uses AI to manage nursing staff shifts. {{solution details}}"
+  },
+  "role": { "es": "{{mi rol}}", "en": "{{my role}}" },
+  "result": { "es": "{{resultado medible}}", "en": "{{measurable result}}" },
+  "stack": ["{{stack}}"]
+}

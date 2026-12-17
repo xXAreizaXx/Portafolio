@@ -1,0 +1,211 @@
+{
+  "name": "Jorge Areiza",
+  "location": "Medellín, Colombia",
+  "headline": {
+    "es": "Tech Lead · Frontend Lead",
+    "en": "Tech Lead · Frontend Lead"
+  },
+  "valueProp": {
+    "es": "Lidero equipos y construyo productos web y móviles con React, Next.js y TypeScript, con arquitectura limpia e IA aplicada.",
+    "en": "I lead teams and build web and mobile products with React, Next.js and TypeScript — clean architecture and applied AI."
+  },
+  "about": {
+    "es": [
+      "Soy Team Leader de Desarrollo en Riwi, en Medellín. Mi fortaleza es el frontend —React, Next.js, TypeScript y React Native / Expo— construido con Clean Architecture para que el código escale junto con el equipo.",
+      "Estoy ampliando mi perfil hacia backend (Node.js, NestJS, PostgreSQL, MongoDB), AWS e IA aplicada (RAG, embeddings y agentes).",
+      "Mi objetivo es crecer como Tech Lead / Frontend Lead y, después, como Software Architect, trabajando en remoto con equipos de LatAm y Europa."
+    ],
+    "en": [
+      "I'm a Development Team Leader at Riwi, based in Medellín. My core strength is frontend — React, Next.js, TypeScript and React Native / Expo — built with Clean Architecture so the code scales along with the team.",
+      "I'm broadening my profile into backend (Node.js, NestJS, PostgreSQL, MongoDB), AWS and applied AI (RAG, embeddings and agents).",
+      "My goal is to grow as a Tech Lead / Frontend Lead and then as a Software Architect, working remotely with teams in LatAm and Europe."
+    ]
+  },
+  "links": {
+    "github": "https://github.com/xXAreizaXx",
+    "linkedin": "{{url de LinkedIn}}",
+    "email": "{{email}}"
+  },
+  "languages": [
+    {
+      "name": {
+        "es": "Español",
+        "en": "Spanish"
+      },
+      "level": {
+        "es": "Nativo",
+        "en": "Native"
+      }
+    },
+    {
+      "name": {
+        "es": "Inglés",
+        "en": "English"
+      },
+      "level": {
+        "es": "B2",
+        "en": "B2"
+      }
+    }
+  ],
+  "stack": [
+    {
+      "id": "frontend",
+      "items": [
+        {
+          "name": "React",
+          "level": "strength"
+        },
+        {
+          "name": "Next.js",
+          "level": "strength"
+        },
+        {
+          "name": "TypeScript",
+          "level": "strength"
+        },
+        {
+          "name": "React Native / Expo",
+          "level": "strength"
+        },
+        {
+          "name": "Clean Architecture",
+          "level": "strength"
+        }
+      ]
+    },
+    {
+      "id": "backend",
+      "items": [
+        {
+          "name": "Node.js",
+          "level": "growing"
+        },
+        {
+          "name": "NestJS",
+          "level": "growing"
+        },
+        {
+          "name": "PostgreSQL",
+          "level": "growing"
+        },
+        {
+          "name": "MongoDB",
+          "level": "growing"
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "items": [
+        {
+          "name": "AWS Cloud Practitioner",
+          "level": "learning"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "items": [
+        {
+          "name": "RAG",
+          "level": "growing"
+        },
+        {
+          "name": "Embeddings",
+          "level": "growing"
+        },
+        {
+          "name": {
+            "es": "Agentes",
+            "en": "Agents"
+          },
+          "level": "growing"
+        }
+      ]
+    },
+    {
+      "id": "leadership",
+      "items": [
+        {
+          "name": {
+            "es": "Liderazgo de equipos",
+            "en": "Team leadership"
+          },
+          "level": "strength"
+        },
+        {
+          "name": {
+            "es": "Mentoría",
+            "en": "Mentoring"
+          },
+          "level": "strength"
+        },
+        {
+          "name": {
+            "es": "Evaluación técnica",
+            "en": "Technical evaluation"
+          },
+          "level": "strength"
+        }
+      ]
+    }
+  ],
+  "leadership": [
+    {
+      "title": {
+        "es": "Liderazgo de equipos",
+        "en": "Team leadership"
+      },
+      "description": {
+        "es": "Lidero el equipo de desarrollo en Riwi, coordino entregas y priorizo el trabajo técnico. Equipos a mi cargo: {{n.º de coders y equipos}}.",
+        "en": "I lead the development team at Riwi, coordinate deliveries and prioritise technical work. Teams in my charge: {{no. of coders and teams}}."
+      }
+    },
+    {
+      "title": {
+        "es": "Procesos de desarrollo",
+        "en": "Development processes"
+      },
+      "description": {
+        "es": "Defino cómo trabaja el equipo: convenciones, revisión de código y calidad. Procesos que implanté: {{procesos y resultado}}.",
+        "en": "I define how the team works: conventions, code review and quality. Processes I introduced: {{processes and outcome}}."
+      }
+    },
+    {
+      "title": {
+        "es": "Mentoría y evaluación de coders",
+        "en": "Mentoring and coder evaluation"
+      },
+      "description": {
+        "es": "Acompaño el crecimiento técnico de los coders y evalúo su desempeño. Criterios y alcance: {{criterios / n.º de evaluados}}.",
+        "en": "I support coders' technical growth and evaluate their performance. Criteria and scope: {{criteria / no. evaluated}}."
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "title": {
+        "es": "AWS Certified Cloud Practitioner",
+        "en": "AWS Certified Cloud Practitioner"
+      },
+      "issuer": "Amazon Web Services",
+      "status": "in-progress"
+    },
+    {
+      "title": {
+        "es": "{{título o carrera}}",
+        "en": "{{degree or program}}"
+      },
+      "issuer": {
+        "es": "{{institución}}",
+        "en": "{{institution}}"
+      },
+      "status": "done",
+      "detail": {
+        "es": "{{año}}",
+        "en": "{{year}}"
+      }
+    }
+  ]
+}

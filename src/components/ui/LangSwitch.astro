@@ -1,0 +1,22 @@
+---
+import { getDictionary, localePath, type Locale } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+  target: Locale;
+}
+const { locale, target } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<a
+  href={localePath(target)}
+  hreflang={target}
+  lang={target}
+  data-lang-switch
+  aria-label={t.lang.switch}
+  title={t.lang.switch}
+  class="border-line text-muted hover:text-fg inline-flex h-9 min-w-9 items-center justify-center rounded-full border px-2 text-xs font-semibold no-underline transition-colors"
+>
+  {t.lang.label}
+</a>

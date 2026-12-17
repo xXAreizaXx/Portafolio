@@ -1,0 +1,13 @@
+{
+  "order": 2,
+  "name": "EdnaModa",
+  "tagline": { "es": "Asistente de moda con IA", "en": "AI fashion assistant" },
+  "problem": { "es": "{{problema que resuelve}}", "en": "{{problem it solves}}" },
+  "solution": {
+    "es": "Asistente de moda impulsado por IA. {{detalle de la solución}}",
+    "en": "A fashion assistant powered by AI. {{solution details}}"
+  },
+  "role": { "es": "{{mi rol}}", "en": "{{my role}}" },
+  "result": { "es": "{{resultado medible}}", "en": "{{measurable result}}" },
+  "stack": ["{{stack}}"]
+}
